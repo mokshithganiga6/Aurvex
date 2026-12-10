@@ -1,0 +1,2344 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AURVEX — PRECISION MEETS CREATIVITY.</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- JSZip for bulk ZIP packaging -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+  <!-- Google Fonts: Poppins, Inter & Noto Sans Kannada -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#090A0F',
+            graphite: '#252630',
+            silver: '#D9DCE5',
+            platinum: '#F4F4F5',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'Inter', 'Noto Sans Kannada', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --midnight: #090A0F;
+      --graphite: #252630;
+      --silver: #D9DCE5;
+      --platinum: #F4F4F5;
+      --violet: #7C3AED;
+      --neon-purple: #A855F7;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--midnight);
+      color: var(--platinum);
+      font-family: 'Poppins', 'Inter', 'Noto Sans Kannada', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090A0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #252630;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3B3D4D;
+    }
+
+    /* Subtle Blueprint Studio Grid */
+    .studio-grid-bg {
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(124, 58, 237, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(168, 85, 247, 0.10), transparent 45%),
+        linear-gradient(to right, rgba(217, 220, 229, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 220, 229, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Gooey Liquid Morphing Blobs on Landing Page */
+    .liquid-stage {
+      filter: url(#aurvex-gooey);
+    }
+
+    @keyframes liquidFloatA {
+      0%, 100% { transform: translate(0px, 0px) scale(1) rotate(0deg); border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+      33% { transform: translate(36px, -28px) scale(1.08) rotate(18deg); border-radius: 58% 42% 38% 62% / 53% 61% 39% 47%; }
+      66% { transform: translate(-24px, 22px) scale(0.95) rotate(-14deg); border-radius: 36% 64% 52% 48% / 62% 38% 62% 38%; }
+    }
+    @keyframes liquidFloatB {
+      0%, 100% { transform: translate(0px, 0px) scale(1) rotate(0deg); border-radius: 61% 39% 44% 56% / 48% 55% 45% 52%; }
+      50% { transform: translate(-42px, -30px) scale(1.1) rotate(-22deg); border-radius: 39% 61% 58% 42% / 59% 41% 59% 41%; }
+    }
+    @keyframes liquidFloatC {
+      0%, 100% { transform: translate(0px, 0px) scale(1); border-radius: 48% 52% 55% 45% / 44% 58% 42% 56%; }
+      50% { transform: translate(28px, 34px) scale(1.06); border-radius: 62% 38% 41% 59% / 52% 48% 52% 48%; }
+    }
+
+    .liquid-blob-1 { animation: liquidFloatA 12s ease-in-out infinite; }
+    .liquid-blob-2 { animation: liquidFloatB 15s ease-in-out infinite; }
+    .liquid-blob-3 { animation: liquidFloatC 10s ease-in-out infinite; }
+
+    /* Rotating Conic Chrome & Violet CTA Rim */
+    @keyframes spinBorder {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .cta-conic-rim::before {
+      content: '';
+      position: absolute;
+      inset: -120%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        #A855F7 70deg,
+        #F4F4F5 130deg,
+        #7C3AED 200deg,
+        transparent 270deg,
+        #D9DCE5 330deg,
+        transparent 360deg
+      );
+      animation: spinBorder 4.5s linear infinite;
+    }
+
+    .cta-magnetic {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .cta-magnetic:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 45px rgba(124, 58, 237, 0.45), 0 0 28px rgba(244, 244, 245, 0.2);
+    }
+    .cta-magnetic:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(22, 24, 34, 0.84), rgba(11, 12, 18, 0.90));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(217, 220, 229, 0.11);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #252630;
+      border-radius: 9999px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #F4F4F5;
+      border: 2px solid #7C3AED;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #F4F4F5;
+      border: 2px solid #7C3AED;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+      cursor: pointer;
+    }
+
+    /* 3D-Styled Floating Purple Robot Mascot */
+    @keyframes botLevitate {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes botShadowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50% { transform: scale(0.84); opacity: 0.25; }
+    }
+    @keyframes botArmWave {
+      0%, 100% { transform: rotate(-18deg) translateY(0px); }
+      50% { transform: rotate(-34deg) translateY(-3px); }
+    }
+    @keyframes botArmIdle {
+      0%, 100% { transform: rotate(22deg) translateY(0px); }
+      50% { transform: rotate(14deg) translateY(-2px); }
+    }
+    @keyframes botEyeBlink {
+      0%, 94%, 100% { transform: scaleY(1); }
+      97% { transform: scaleY(0.12); }
+    }
+
+    #aurvexBotWidget {
+      perspective: 700px;
+      pointer-events: none;
+    }
+    #aurvexBotTrigger,
+    #aurvexBotBubble[style*="pointer-events: auto"] {
+      pointer-events: auto;
+    }
+    .bot-float-wrapper {
+      animation: botLevitate 3.4s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    .bot-ground-shadow {
+      animation: botShadowPulse 3.4s ease-in-out infinite;
+    }
+    #aurvexBotHead {
+      transform-origin: 65px 52px;
+      will-change: transform;
+    }
+    #aurvexBotEyes {
+      transform-origin: 72px 39px;
+      will-change: transform;
+    }
+    .bot-eyes-blink {
+      animation: botEyeBlink 4.6s infinite;
+      transform-origin: 72px 39px;
+    }
+    .bot-float-wrapper {
+      animation: botLevitate 3.4s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    .bot-ground-shadow {
+      animation: botShadowPulse 3.4s ease-in-out infinite;
+    }
+    #aurvexBotHead {
+      transform-origin: 65px 52px;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #aurvexBotEyes {
+      transition: transform 0.1s ease-out;
+      transform-origin: 67px 41px;
+    }
+    .bot-eyes-blink {
+      animation: botEyeBlink 4.6s infinite;
+      transform-origin: 67px 41px;
+    }
+    .bot-arm-left {
+      transform-origin: 35px 78px;
+      animation: botArmIdle 3.2s ease-in-out infinite;
+    }
+    .bot-arm-right {
+      transform-origin: 94px 74px;
+      animation: botArmWave 2.1s ease-in-out infinite;
+    }
+    #aurvexBotWidget:hover .bot-arm-right {
+      animation-duration: 0.65s;
+    }
+    #aurvexBotBubble {
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-[#090A0F] text-[#F4F4F5] min-h-screen selection:bg-[#7C3AED] selection:text-white">
+
+  <!-- Hidden SVG Gooey Filter Definition -->
+  <svg class="hidden" aria-hidden="true">
+    <defs>
+      <filter id="aurvex-gooey">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="24" result="blur" />
+        <feColorMatrix in="blur" mode="matrix"
+          values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 28 -11" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- =====================================================================
+       VIEW 1: LIQUID-GLASS LANDING PAGE (#landingView)
+       ===================================================================== -->
+  <section id="landingView" class="relative min-h-screen w-full overflow-hidden flex flex-col justify-between bg-[#090A0F]">
+    <!-- Interactive Liquid Ripple Canvas -->
+    <canvas id="liquidRippleCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Gooey Morphing Liquid Orbs Backdrop -->
+    <div class="liquid-stage fixed inset-0 pointer-events-none z-0 opacity-75">
+      <div class="liquid-blob-1 absolute -top-24 -left-20 w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] bg-gradient-to-br from-[#7C3AED]/45 via-[#A855F7]/25 to-transparent"></div>
+      <div class="liquid-blob-2 absolute top-1/3 -right-24 w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] bg-gradient-to-bl from-[#9333EA]/40 via-[#D9DCE5]/15 to-transparent"></div>
+      <div class="liquid-blob-3 absolute -bottom-28 left-1/3 w-[300px] h-[300px] sm:w-[420px] sm:h-[420px] bg-gradient-to-tr from-[#6D28D9]/45 via-[#A855F7]/20 to-transparent"></div>
+    </div>
+
+    <!-- Landing Top Navbar -->
+    <header class="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-6 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <!-- Custom AURVEX Neon Aperture Emblem SVG -->
+        <div class="w-11 h-11 rounded-2xl bg-[#090A0F]/90 border border-[#D9DCE5]/20 flex items-center justify-center shadow-[0_0_25px_rgba(124,58,237,0.4)]">
+          <svg viewBox="0 0 64 64" class="w-8 h-8 overflow-visible">
+            <defs>
+              <linearGradient id="silverPeakA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F4F4F5" />
+                <stop offset="50%" stop-color="#D9DCE5" />
+                <stop offset="100%" stop-color="#71768A" />
+              </linearGradient>
+              <linearGradient id="violetOrbit" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7C3AED" />
+                <stop offset="55%" stop-color="#C084FC" />
+                <stop offset="100%" stop-color="#F4F4F5" />
+              </linearGradient>
+            </defs>
+            <!-- Brushed Silver "A" Monogram -->
+            <path d="M32 7 L11 53 L20 53 L32 25 L44 53 L53 53 Z" fill="url(#silverPeakA)" />
+            <!-- Central Violet Camera Aperture Iris -->
+            <circle cx="32" cy="40" r="7.5" fill="#13111C" stroke="#A855F7" stroke-width="1.5" />
+            <path d="M32 34 L35.5 39 L28.5 39 Z M37.5 38 L34.5 44 L31 40 Z M34.5 45.5 L28.5 44.5 L31.5 40.5 Z M26.5 43 L28 37 L32 40.5 Z" fill="#A855F7" opacity="0.9" />
+            <!-- Tilted Glowing Orbital Ring -->
+            <ellipse cx="32" cy="38" rx="26" ry="9.5" transform="rotate(-24 32 38)" fill="none" stroke="url(#violetOrbit)" stroke-width="2.4" />
+            <!-- Lens Flare Star -->
+            <circle cx="51" cy="28" r="2.3" fill="#FFFFFF" />
+            <path d="M51 21 L51 35 M44 28 L58 28" stroke="#E9D5FF" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-xl sm:text-2xl font-extrabold tracking-[0.22em] text-[#F4F4F5] leading-none">
+            AURVE<span class="bg-gradient-to-tr from-[#7C3AED] via-[#C084FC] to-[#F4F4F5] bg-clip-text text-transparent">X</span>
+          </div>
+          <p class="text-[9px] sm:text-[10px] tracking-[0.28em] text-[#D9DCE5]/75 uppercase mt-1">
+            PRECISION MEETS CREATIVITY.
+          </p>
+        </div>
+      </div>
+
+      <button type="button" data-open-studio
+              class="px-4 py-2 rounded-xl border border-[#D9DCE5]/20 bg-[#252630]/60 hover:bg-[#252630] text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#F4F4F5] backdrop-blur-md transition">
+        Open Studio &rarr;
+      </button>
+    </header>
+
+    <!-- Hero Liquid-Glass Centerpiece -->
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 py-10 sm:py-14 flex flex-col items-center text-center">
+      <!-- Status Pill -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#A855F7]/35 bg-[#252630]/65 backdrop-blur-md text-[11px] sm:text-xs font-medium tracking-wider uppercase text-[#D9DCE5] mb-7 shadow-[0_0_20px_rgba(124,58,237,0.25)]">
+        <span class="w-2 h-2 rounded-full bg-[#A855F7] animate-ping"></span>
+        <span>Connecting to Munna</span>
+      </div>
+
+      <!-- Centerpiece AURVEX Logo Emblem + Brand Title + Tagline -->
+      <div class="flex flex-col items-center justify-center">
+        <div class="relative w-24 h-24 sm:w-32 sm:h-32 rounded-3xl bg-[#0D0E16]/90 border border-[#D9DCE5]/20 flex items-center justify-center shadow-[0_0_50px_rgba(124,58,237,0.5),inset_0_0_24px_rgba(168,85,247,0.18)] mb-6">
+          <div class="absolute -inset-2 rounded-[28px] bg-gradient-to-tr from-[#7C3AED]/30 via-transparent to-[#F4F4F5]/15 blur-xl pointer-events-none"></div>
+          <svg viewBox="0 0 64 64" class="relative w-16 h-16 sm:w-22 sm:h-22 overflow-visible drop-shadow-[0_6px_18px_rgba(124,58,237,0.65)]">
+            <defs>
+              <linearGradient id="heroSilverPeakA" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="48%" stop-color="#D9DCE5" />
+                <stop offset="100%" stop-color="#71768A" />
+              </linearGradient>
+              <linearGradient id="heroVioletOrbit" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#7C3AED" />
+                <stop offset="55%" stop-color="#C084FC" />
+                <stop offset="100%" stop-color="#F4F4F5" />
+              </linearGradient>
+            </defs>
+            <!-- Brushed Silver "A" Monogram -->
+            <path d="M32 7 L11 53 L20 53 L32 25 L44 53 L53 53 Z" fill="url(#heroSilverPeakA)" />
+            <!-- Central Violet Camera Aperture Iris -->
+            <circle cx="32" cy="40" r="7.5" fill="#13111C" stroke="#A855F7" stroke-width="1.6" />
+            <path d="M32 34 L35.5 39 L28.5 39 Z M37.5 38 L34.5 44 L31 40 Z M34.5 45.5 L28.5 44.5 L31.5 40.5 Z M26.5 43 L28 37 L32 40.5 Z" fill="#A855F7" opacity="0.95" />
+            <!-- Tilted Glowing Orbital Ring -->
+            <ellipse cx="32" cy="38" rx="26" ry="9.5" transform="rotate(-24 32 38)" fill="none" stroke="url(#heroVioletOrbit)" stroke-width="2.5" />
+            <!-- Lens Flare Star -->
+            <circle cx="51" cy="28" r="2.5" fill="#FFFFFF" />
+            <path d="M51 20 L51 36 M43 28 L59 28" stroke="#E9D5FF" stroke-width="1.3" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <h1 class="text-5xl sm:text-7xl lg:text-8xl font-extrabold tracking-[0.22em] text-[#F4F4F5] leading-none pl-[0.22em] drop-shadow-[0_8px_30px_rgba(124,58,237,0.35)]">
+          AURVE<span class="bg-gradient-to-tr from-[#7C3AED] via-[#C084FC] to-[#F4F4F5] bg-clip-text text-transparent">X</span>
+        </h1>
+
+        <p class="mt-4 text-xs sm:text-base md:text-lg font-semibold tracking-[0.34em] uppercase bg-gradient-to-r from-[#D9DCE5] via-[#F4F4F5] to-[#C084FC] bg-clip-text text-transparent pl-[0.34em]">
+          PRECISION MEETS CREATIVITY.
+        </p>
+      </div>
+
+      <p class="mt-6 max-w-2xl text-sm sm:text-base text-[#D9DCE5]/80 leading-relaxed">
+        Upload a blank poster template, sculpt photo cutouts from sharp squares to smooth circles with diagonal controls, drop in bulk member portraits &amp; Kannada/English names, and export an HD ZIP archive in seconds.
+      </p>
+
+      <!-- Magnetic Rotating-Rim CREATE POSTERS Button -->
+      <div class="mt-9 flex flex-col sm:flex-row items-center gap-4">
+        <button id="heroCreateBtn" type="button" data-open-studio
+                class="cta-magnetic cta-conic-rim relative p-[2px] rounded-2xl overflow-hidden cursor-pointer focus:outline-none">
+          <span class="relative z-10 flex items-center gap-3 px-8 py-4 rounded-[14px] bg-[#090A0F]/95 hover:bg-[#12141E] text-[#F4F4F5] font-bold text-sm sm:text-base tracking-[0.18em] uppercase transition">
+            <svg class="w-5 h-5 text-[#C084FC]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            CREATE POSTERS
+          </span>
+        </button>
+      </div>
+
+      <!-- 3 Liquid-Glass Feature Cards -->
+      <div class="mt-14 w-full grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 text-left">
+        <div class="glass-panel rounded-2xl p-5 sm:p-6 hover:border-[#A855F7]/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-[#7C3AED]/20 border border-[#A855F7]/40 flex items-center justify-center text-[#C084FC] mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#F4F4F5]">8-Handle + Diagonal Morph</h3>
+          <p class="mt-2 text-xs sm:text-sm text-[#D9DCE5]/75 leading-relaxed">
+            Drag Left/Right, Top/Bottom, or pull the amber diagonal handle to morph frames from sharp squares to full circles.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-5 sm:p-6 hover:border-[#A855F7]/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-[#7C3AED]/20 border border-[#A855F7]/40 flex items-center justify-center text-[#C084FC] mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#F4F4F5]">Bulk Portraits &amp; Multilingual Text</h3>
+          <p class="mt-2 text-xs sm:text-sm text-[#D9DCE5]/75 leading-relaxed">
+            Batch upload portraits, paste Kannada or English name lists, and auto-fit typography with crisp outlines.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-5 sm:p-6 hover:border-[#A855F7]/40 transition">
+          <div class="w-10 h-10 rounded-xl bg-[#7C3AED]/20 border border-[#A855F7]/40 flex items-center justify-center text-[#C084FC] mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-[#F4F4F5]">100% Private Local HD ZIP</h3>
+          <p class="mt-2 text-xs sm:text-sm text-[#D9DCE5]/75 leading-relaxed">
+            Zero cloud uploads. Every poster renders locally in your browser with lightweight previews and full-HD ZIP export.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Landing Footer -->
+    <footer class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 pb-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#D9DCE5]/55">
+      <span>AURVEX STUDIO &bull; CLIENT-SIDE GRAPHIC AUTOMATION</span>
+      <span>PRECISION MEETS CREATIVITY.</span>
+    </footer>
+  </section>
+
+
+  <!-- =====================================================================
+       VIEW 2: MAIN 3-STEP POSTER CREATOR STUDIO (#studioView)
+       ===================================================================== -->
+  <div id="studioView" class="hidden min-h-screen w-full studio-grid-bg flex flex-col">
+    <!-- ZIP Export Progress Bar -->
+    <div id="zipProgressBarWrap" class="fixed top-0 left-0 right-0 h-1.5 bg-[#252630] z-50 hidden">
+      <div id="zipProgressBar" class="h-full w-0 bg-gradient-to-r from-[#7C3AED] via-[#C084FC] to-[#F4F4F5] transition-all duration-150"></div>
+    </div>
+
+    <!-- Studio Sticky Top Bar -->
+    <header class="sticky top-0 z-30 border-b border-[#252630] bg-[#090A0F]/90 backdrop-blur-xl">
+      <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Logo (Returns Home) -->
+        <button id="studioHomeBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-[#11131C] border border-[#252630] group-hover:border-[#A855F7]/60 flex items-center justify-center shadow-[0_0_18px_rgba(124,58,237,0.3)] transition">
+            <svg viewBox="0 0 64 64" class="w-7 h-7 overflow-visible">
+              <path d="M32 7 L11 53 L20 53 L32 25 L44 53 L53 53 Z" fill="#F4F4F5" />
+              <circle cx="32" cy="40" r="7.5" fill="#13111C" stroke="#A855F7" stroke-width="1.6" />
+              <ellipse cx="32" cy="38" rx="26" ry="9.5" transform="rotate(-24 32 38)" fill="none" stroke="#A855F7" stroke-width="2.4" />
+              <circle cx="51" cy="28" r="2.2" fill="#FFFFFF" />
+            </svg>
+          </div>
+          <div>
+            <div class="text-lg sm:text-xl font-extrabold tracking-[0.22em] text-[#F4F4F5] leading-none">
+              AURVE<span class="text-[#A855F7]">X</span>
+            </div>
+            <p class="text-[9px] tracking-[0.25em] text-[#D9DCE5]/65 uppercase mt-0.5">
+              PRECISION MEETS CREATIVITY.
+            </p>
+          </div>
+        </button>
+
+        <!-- Studio Actions & Status -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#252630]/65 border border-[#D9DCE5]/10 text-xs text-[#D9DCE5]">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Ready Posters: <strong id="headerPosterCount" class="text-[#F4F4F5]">0</strong></span>
+          </div>
+
+          <button id="backToLandingBtn" type="button"
+                  class="px-3 py-2 rounded-xl border border-[#252630] bg-[#141620] hover:bg-[#252630] text-xs font-semibold text-[#D9DCE5] transition">
+            &larr; Home
+          </button>
+
+          <button id="resetAllBtn" type="button"
+                  class="px-3 py-2 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-xs font-semibold text-rose-300 transition">
+            Reset All
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Studio 3-Column Workspace -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- ===============================================================
+           STEP 1: BANNER TEMPLATE & CALIBRATION (LEFT 4 COLUMNS)
+           =============================================================== -->
+      <section class="lg:col-span-4 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2 border-b border-[#252630] pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-[#7C3AED] text-[#F4F4F5] font-bold text-xs flex items-center justify-center shadow">1</span>
+            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#F4F4F5]">
+              1. BANNER TEMPLATE
+            </h2>
+          </div>
+          <label for="templateInput"
+                 class="cursor-pointer px-3 py-1.5 rounded-lg bg-[#252630] hover:bg-[#323442] text-[11px] font-semibold uppercase tracking-wider text-[#F4F4F5] transition">
+            Upload
+          </label>
+          <input id="templateInput" type="file" accept="image/*" class="hidden" />
+        </div>
+
+        <!-- Template Drag-and-Drop Zone (Shown before template upload) -->
+        <div id="templateDropZone"
+             class="border-2 border-dashed border-[#252630] hover:border-[#A855F7]/70 rounded-2xl p-6 text-center cursor-pointer bg-[#090A0F]/60 transition group">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-[#252630]/80 group-hover:bg-[#7C3AED]/25 flex items-center justify-center text-[#D9DCE5] group-hover:text-[#C084FC] mb-3 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-[#F4F4F5]">Drop blank banner template here</p>
+          <p class="text-[11px] text-[#D9DCE5]/60 mt-1">PNG or JPG &bull; Auto-detects photo cutout slot</p>
+        </div>
+
+        <!-- Interactive Calibration Canvas Wrapper -->
+        <div id="calibrationContainer" class="hidden flex flex-col gap-3">
+          <div class="relative w-full rounded-xl overflow-hidden border border-[#252630] bg-[#090A0F] flex items-center justify-center">
+            <canvas id="calibrationCanvas" class="block w-full h-auto touch-none cursor-crosshair"></canvas>
+          </div>
+
+          <!-- Handle Legend -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[#D9DCE5]/70 px-1">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#F4F4F5] inline-block"></span> Resize / Edges</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Diagonal Circle/Square</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Name Bar</span>
+          </div>
+
+          <!-- Calibration Tabs: Photo Frame vs Name Bar & Style -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#090A0F] border border-[#252630]">
+            <button id="tabPhotoBtn" type="button"
+                    class="py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-[#252630] text-[#F4F4F5] transition">
+              Photo Frame
+            </button>
+            <button id="tabNameBtn" type="button"
+                    class="py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider text-[#D9DCE5]/65 hover:text-[#F4F4F5] transition">
+              Name Bar &amp; Style
+            </button>
+          </div>
+
+          <!-- TAB A: Photo Frame Precision Sliders -->
+          <div id="photoControlsPanel" class="grid grid-cols-2 gap-3 bg-[#090A0F]/65 border border-[#252630] rounded-xl p-3">
+            <div>
+              <div class="flex justify-between text-[11px] text-[#D9DCE5] mb-1">
+                <span>Left / Right (X)</span>
+                <span id="photoXVal" class="font-mono text-[#F4F4F5]">25%</span>
+              </div>
+              <input id="photoXSlider" type="range" min="0" max="90" step="0.5" value="25" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] text-[#D9DCE5] mb-1">
+                <span>Top / Bottom (Y)</span>
+                <span id="photoYVal" class="font-mono text-[#F4F4F5]">25%</span>
+              </div>
+              <input id="photoYSlider" type="range" min="0" max="90" step="0.5" value="25" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] text-[#D9DCE5] mb-1">
+                <span>Frame Width</span>
+                <span id="photoWVal" class="font-mono text-[#F4F4F5]">50%</span>
+              </div>
+              <input id="photoWSlider" type="range" min="8" max="95" step="0.5" value="50" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] text-[#D9DCE5] mb-1">
+                <span>Frame Height</span>
+                <span id="photoHVal" class="font-mono text-[#F4F4F5]">40%</span>
+              </div>
+              <input id="photoHSlider" type="range" min="8" max="95" step="0.5" value="40" />
+            </div>
+
+            <div class="col-span-2">
+              <div class="flex justify-between text-[11px] text-amber-300 mb-1">
+                <span>Corner Roundness (Square &rarr; Circle)</span>
+                <span id="photoRVal" class="font-mono">20%</span>
+              </div>
+              <input id="photoRSlider" type="range" min="0" max="50" step="1" value="20" />
+            </div>
+          </div>
+
+          <!-- TAB B: Name Bar & Typography Style Controls -->
+          <div id="nameControlsPanel" class="hidden grid grid-cols-2 gap-3 bg-[#090A0F]/65 border border-[#252630] rounded-xl p-3">
+            <div>
+              <div class="flex justify-between text-[11px] text-[#D9DCE5] mb-1">
+                <span>Name Left / Right</span>
+                <span id="nameXVal" class="font-mono text-[#F4F4F5]">50%</span>
+              </div>
+              <input id="nameXSlider" type="range" min="5" max="95" step="0.5" value="50" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] text-[#D9DCE5] mb-1">
+                <span>Name Top / Bottom</span>
+                <span id="nameYVal" class="font-mono text-[#F4F4F5]">74%</span>
+              </div>
+              <input id="nameYSlider" type="range" min="5" max="96" step="0.5" value="74" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] text-[#D9DCE5] mb-1">
+                <span>Max Text Width</span>
+                <span id="nameWVal" class="font-mono text-[#F4F4F5]">76%</span>
+              </div>
+              <input id="nameWSlider" type="range" min="15" max="98" step="1" value="76" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] text-[#D9DCE5] mb-1">
+                <span>Font Size</span>
+                <span id="fontSizeVal" class="font-mono text-[#F4F4F5]">46px</span>
+              </div>
+              <input id="fontSizeSlider" type="range" min="18" max="110" step="1" value="46" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] text-[#D9DCE5] mb-1">Font Weight</label>
+              <select id="fontWeightSelect"
+                      class="w-full rounded-lg bg-[#252630] border border-[#D9DCE5]/15 px-2.5 py-1.5 text-xs text-[#F4F4F5] focus:outline-none">
+                <option value="600">Semi-Bold (600)</option>
+                <option value="700" selected>Bold (700)</option>
+                <option value="800">Extra-Bold (800)</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] text-[#D9DCE5] mb-1">Text Fill</label>
+                <input id="textColorPicker" type="color" value="#FFFFFF"
+                       class="w-full h-8 rounded-lg bg-[#252630] border border-[#D9DCE5]/15 cursor-pointer p-0.5" />
+              </div>
+              <div>
+                <label class="block text-[11px] text-[#D9DCE5] mb-1">Outline</label>
+                <input id="strokeColorPicker" type="color" value="#090A0F"
+                       class="w-full h-8 rounded-lg bg-[#252630] border border-[#D9DCE5]/15 cursor-pointer p-0.5" />
+              </div>
+            </div>
+          </div>
+
+          <button id="autoDetectBtn" type="button"
+                  class="w-full py-2 rounded-xl border border-[#A855F7]/35 bg-[#7C3AED]/15 hover:bg-[#7C3AED]/25 text-xs font-semibold uppercase tracking-wider text-[#E9D5FF] transition">
+            Auto-Detect Cutout Slot
+          </button>
+        </div>
+      </section>
+
+
+      <!-- ===============================================================
+           STEP 2: PHOTOS & NAMES (BULK) (MIDDLE 4 COLUMNS)
+           =============================================================== -->
+      <section class="lg:col-span-4 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2 border-b border-[#252630] pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-[#7C3AED] text-[#F4F4F5] font-bold text-xs flex items-center justify-center shadow">2</span>
+            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#F4F4F5]">
+              2. PHOTOS &amp; NAMES (BULK)
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button id="toggleBulkNamesBtn" type="button"
+                    class="px-2.5 py-1.5 rounded-lg border border-[#252630] bg-[#141620] hover:bg-[#252630] text-[11px] font-semibold text-[#D9DCE5] transition">
+              Paste Names
+            </button>
+            <label for="bulkPhotosInput"
+                   class="cursor-pointer px-3 py-1.5 rounded-lg bg-[#7C3AED] hover:bg-[#8B5CF6] text-[11px] font-semibold uppercase tracking-wider text-[#F4F4F5] shadow transition">
+              + Add Photos
+            </label>
+            <input id="bulkPhotosInput" type="file" accept="image/*" multiple class="hidden" />
+          </div>
+        </div>
+
+        <!-- Bulk Name Paste Drawer -->
+        <div id="bulkNamesDrawer" class="hidden bg-[#090A0F]/80 border border-[#252630] rounded-xl p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-[#D9DCE5]">Paste Names (One per line — Kannada / English)</span>
+            <button id="closeBulkNamesBtn" type="button" class="text-xs text-[#D9DCE5]/60 hover:text-white">&times;</button>
+          </div>
+          <textarea id="bulkNamesTextarea" rows="4"
+                    placeholder="ರಮೇಶ್ ಕುಮಾರ್&#10;Priya Sharma&#10;ಕಿರಣ್ ಗೌಡ"
+                    class="w-full rounded-lg bg-[#141620] border border-[#252630] p-2.5 text-xs text-[#F4F4F5] focus:outline-none focus:border-[#A855F7]"></textarea>
+          <button id="applyBulkNamesBtn" type="button"
+                  class="self-end px-3.5 py-1.5 rounded-lg bg-[#F4F4F5] text-[#090A0F] text-xs font-bold uppercase tracking-wider hover:bg-[#D9DCE5] transition">
+            Apply Names to Photos
+          </button>
+        </div>
+
+        <!-- Multi-Photo Drop Zone -->
+        <div id="photosDropZone"
+             class="border-2 border-dashed border-[#252630] hover:border-[#A855F7]/70 rounded-xl p-4 text-center cursor-pointer bg-[#090A0F]/50 transition">
+          <p class="text-xs font-semibold text-[#F4F4F5]">Drop multiple member portraits here</p>
+          <p class="text-[11px] text-[#D9DCE5]/60 mt-0.5">Filenames auto-fill names &bull; Adjust per-photo zoom &amp; pan below</p>
+        </div>
+
+        <!-- Uploaded People List -->
+        <div id="peopleList" class="flex flex-col gap-2.5 max-h-[540px] overflow-y-auto pr-1">
+          <div id="emptyPeopleState" class="py-10 text-center text-xs text-[#D9DCE5]/50">
+            No portraits added yet. Click <strong class="text-[#F4F4F5]">+ Add Photos</strong> to begin.
+          </div>
+        </div>
+
+        <!-- Explicit Generate Posters Button (Step 2 Primary Action) -->
+        <div class="pt-3 border-t border-[#252630] flex flex-col gap-2">
+          <button id="step2GenerateBtn" type="button"
+                  class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#7C3AED] via-[#9333EA] to-[#A855F7] hover:from-[#8B5CF6] hover:to-[#C084FC] text-[#F4F4F5] text-xs sm:text-sm font-extrabold uppercase tracking-[0.16em] shadow-[0_10px_28px_rgba(124,58,237,0.45)] hover:shadow-[0_14px_34px_rgba(168,85,247,0.6)] active:scale-[0.99] flex items-center justify-center gap-2 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span id="step2GenerateLabel">GENERATE POSTERS</span>
+          </button>
+          <p id="step2GenerateHint" class="text-[10.5px] text-center text-[#D9DCE5]/55">
+            Upload a template in Step 1 &amp; add portraits above, then click Generate.
+          </p>
+        </div>
+      </section>
+
+
+      <!-- ===============================================================
+           STEP 3: LIVE AUTO-GENERATED POSTERS (RIGHT 4 COLUMNS)
+           =============================================================== -->
+      <section id="step3Section" class="lg:col-span-4 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-4 transition-all duration-300">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#252630] pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-[#7C3AED] text-[#F4F4F5] font-bold text-xs flex items-center justify-center shadow">3</span>
+            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#F4F4F5]">
+              3. LIVE AUTO-GENERATED POSTERS
+            </h2>
+          </div>
+
+          <!-- Generate / Refresh & Export Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="step3GenerateBtn" type="button"
+                    class="px-3 py-1.5 rounded-lg bg-[#7C3AED] hover:bg-[#8B5CF6] text-[#F4F4F5] text-xs font-extrabold uppercase tracking-wider shadow-[0_0_16px_rgba(124,58,237,0.4)] flex items-center gap-1.5 transition cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span>Generate</span>
+            </button>
+
+            <select id="exportFormatSelect"
+                    class="rounded-lg bg-[#252630] border border-[#D9DCE5]/15 px-2.5 py-1.5 text-xs font-semibold text-[#F4F4F5] focus:outline-none">
+              <option value="png">PNG (HD)</option>
+              <option value="jpg" selected>JPG (Fast)</option>
+            </select>
+
+            <button id="downloadAllZipBtn" type="button" disabled
+                    class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#F4F4F5] to-[#D9DCE5] disabled:opacity-40 disabled:cursor-not-allowed text-[#090A0F] text-xs font-extrabold uppercase tracking-wider shadow hover:brightness-105 transition">
+              Download All (ZIP)
+            </button>
+          </div>
+        </div>
+
+        <!-- Generation Status Banner (Shown during explicit Generate click) -->
+        <div id="generationStatusBar" class="hidden rounded-xl border border-[#A855F7]/40 bg-[#7C3AED]/15 px-3 py-2 flex items-center justify-between gap-2 text-xs text-[#E9D5FF]">
+          <span class="flex items-center gap-2 font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#C084FC] animate-ping"></span>
+            <span id="generationStatusText">Generating posters...</span>
+          </span>
+          <span id="generationStatusPct" class="font-mono text-[11px] font-bold">100%</span>
+        </div>
+
+        <!-- Live Generated Posters Grid -->
+        <div id="postersGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-h-[620px] overflow-y-auto pr-1">
+          <div id="emptyPostersState" class="col-span-full py-16 text-center text-xs text-[#D9DCE5]/55 px-4">
+            Upload a <strong class="text-[#F4F4F5]">Banner Template</strong> in Step 1, add <strong class="text-[#F4F4F5]">Portraits</strong> in Step 2, and click <strong class="text-[#C084FC]">GENERATE POSTERS</strong>.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+      <!-- =====================================================================
+       FLOATING 3D-STYLED PURPLE ROBOT MASCOT (VISIBLE ON BOTH PAGES)
+       ===================================================================== -->
+  <div id="aurvexBotWidget" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end select-none">
+    <!-- Interactive Speech Bubble -->
+    <div id="aurvexBotBubble"
+         class="mb-2 max-w-[235px] rounded-2xl rounded-br-sm border border-[#A855F7]/40 bg-[#11131B]/95 backdrop-blur-xl px-3.5 py-2.5 shadow-[0_14px_34px_rgba(0,0,0,0.75),0_0_24px_rgba(124,58,237,0.22)] text-left opacity-0 translate-y-2 pointer-events-none">
+      <div class="flex items-center justify-between gap-2 mb-1">
+        <span class="text-[10px] font-bold tracking-widest uppercase text-[#C084FC] flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse"></span>
+          AURVEX AI
+        </span>
+        <button id="aurvexBotCloseBubble" type="button" aria-label="Dismiss tip" class="text-[11px] text-[#8E93A6] hover:text-[#F4F4F5] leading-none px-1">&times;</button>
+      </div>
+      <p id="aurvexBotMessage" class="text-[11.5px] leading-relaxed text-[#E4E7F0]">
+        Hi! Hover around—I'll watch your cursor. Click me to jump into the poster studio!
+      </p>
+      <button id="aurvexBotActionBtn" type="button"
+              class="mt-2 inline-flex items-center gap-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#F4F4F5] bg-gradient-to-r from-[#7C3AED] to-[#9333EA] hover:from-[#8B5CF6] hover:to-[#A855F7] px-2.5 py-1 rounded-lg shadow transition">
+        Launch Studio &rarr;
+      </button>
+    </div>
+
+    <!-- Clickable 3D-Shaded Purple Bot SVG -->
+    <button id="aurvexBotTrigger" type="button" aria-label="AURVEX Assistant Robot"
+            class="group relative w-[92px] h-[108px] sm:w-[106px] sm:h-[124px] cursor-pointer focus:outline-none">
+      <!-- Ambient Violet Aura -->
+      <div class="absolute inset-2 rounded-full bg-[#7C3AED]/25 blur-xl group-hover:bg-[#A855F7]/40 transition duration-300 pointer-events-none"></div>
+
+      <div class="bot-float-wrapper relative w-full h-full">
+        <svg viewBox="0 0 130 148" class="w-full h-full overflow-visible drop-shadow-[0_12px_18px_rgba(9,10,15,0.85)]">
+          <defs>
+            <radialGradient id="botPurpleShell" cx="30%" cy="24%" r="75%">
+              <stop offset="0%" stop-color="#D8B4FE" />
+              <stop offset="28%" stop-color="#A855F7" />
+              <stop offset="68%" stop-color="#7C3AED" />
+              <stop offset="100%" stop-color="#4C1D95" />
+            </radialGradient>
+
+            <linearGradient id="botBezelRim" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E9D5FF" />
+              <stop offset="50%" stop-color="#9333EA" />
+              <stop offset="100%" stop-color="#581C87" />
+            </linearGradient>
+
+            <linearGradient id="botVisorGlass" x1="15%" y1="10%" x2="85%" y2="95%">
+              <stop offset="0%" stop-color="#1E1F29" />
+              <stop offset="45%" stop-color="#0D0E14" />
+              <stop offset="100%" stop-color="#050609" />
+            </linearGradient>
+
+            <linearGradient id="botSpecular" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55" />
+              <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+            </linearGradient>
+
+            <radialGradient id="botArmGrad" cx="32%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#E9D5FF" />
+              <stop offset="35%" stop-color="#A855F7" />
+              <stop offset="85%" stop-color="#6D28D9" />
+              <stop offset="100%" stop-color="#3B0764" />
+            </radialGradient>
+
+            <filter id="botEyeGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="2.4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Left Floating Oval Arm -->
+          <g class="bot-arm-left">
+            <ellipse cx="23" cy="87" rx="16" ry="8.5" transform="rotate(-24 23 87)" fill="url(#botArmGrad)" />
+            <ellipse cx="20" cy="84.5" rx="9" ry="3" transform="rotate(-24 20 84.5)" fill="url(#botSpecular)" />
+          </g>
+
+          <!-- Rounded Glossy Torso -->
+          <g id="aurvexBotTorso">
+            <path d="M 41 72 C 41 66, 86 66, 86 72 L 84 103 C 83 121, 73 130, 62 130 C 50 130, 42 120, 41 103 Z"
+                  fill="url(#botPurpleShell)" />
+            <ellipse cx="63.5" cy="70.5" rx="20" ry="3.5" fill="#3B0764" opacity="0.55" />
+            <ellipse cx="48.5" cy="91" rx="4.5" ry="15" transform="rotate(-4 48.5 91)" fill="url(#botSpecular)" />
+          </g>
+
+          <!-- Right Floating Waving Oval Arm -->
+          <g class="bot-arm-right">
+            <ellipse cx="105" cy="73" rx="16.5" ry="8.5" transform="rotate(-28 105 73)" fill="url(#botArmGrad)" />
+            <ellipse cx="102" cy="70.5" rx="9.5" ry="3" transform="rotate(-28 102 70.5)" fill="url(#botSpecular)" />
+          </g>
+
+          <!-- Mouse-Tracking 3D Glossy Purple Head -->
+          <g id="aurvexBotHead">
+            <!-- Outer Rounded 3D Purple Head Shell -->
+            <rect x="26" y="8" width="84" height="58" rx="26" fill="url(#botPurpleShell)" />
+            <!-- Top Specular Gloss Highlight -->
+            <path d="M 42 13 C 56 10, 82 10, 94 14" stroke="url(#botSpecular)" stroke-width="4" stroke-linecap="round" fill="none" />
+            <!-- Bezel Rim around Face Screen -->
+            <rect x="38" y="15" width="66" height="44" rx="19" fill="url(#botBezelRim)" />
+            <!-- Recessed Dark Glass Visor -->
+            <g id="aurvexBotVisor">
+              <rect x="41" y="17.5" width="60" height="39" rx="17" fill="url(#botVisorGlass)" stroke="#A855F7" stroke-width="0.9" stroke-opacity="0.5" />
+              <!-- Subtle Visor Glass Reflection -->
+              <path d="M 46 26 C 46 21, 52 19, 58 19.5 C 51 22, 48 27, 48 35 C 46.5 33, 46 30, 46 26 Z" fill="#FFFFFF" opacity="0.16" />
+
+              <!-- Glowing Cyan-White Happy Crescent Eyes (Original Face Style + Mouse Tracking) -->
+              <g id="aurvexBotEyes" filter="url(#botEyeGlow)">
+                <g class="bot-eyes-blink">
+                  <!-- Left Happy Crescent Eye -->
+                  <path d="M 54 38.5 Q 60.5 29.5 67 38.5 Q 60.5 34.8 54 38.5 Z"
+                        fill="#E0F7FF" stroke="#7DD3FC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <!-- Right Happy Crescent Eye -->
+                  <path d="M 76 38.5 Q 82.5 29.5 89 38.5 Q 82.5 34.8 76 38.5 Z"
+                        fill="#E0F7FF" stroke="#7DD3FC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Floating Ground Shadow -->
+      <div class="bot-ground-shadow mx-auto -mt-2 w-12 h-2.5 rounded-full bg-[#090A0F]/90 blur-[3px]"></div>
+    </button>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner"
+       class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#141620]/95 border border-[#A855F7]/45 text-xs font-semibold text-[#F4F4F5] shadow-2xl backdrop-blur-xl opacity-0 pointer-events-none transition-all duration-200">
+  </div>
+
+
+  <!-- =====================================================================
+       APPLICATION JAVASCRIPT (CLEAN, GUARDED, SELF-CONTAINED)
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -----------------------------------------------------------
+         1. STATE & CONSTANTS
+         ----------------------------------------------------------- */
+      const STORAGE_KEY = 'aurvex_calibration_v2';
+
+      const defaultCalibration = {
+        photoBox: { x: 0.25, y: 0.22, w: 0.50, h: 0.42, radiusPct: 20 },
+        nameBar: {
+          x: 0.50,
+          y: 0.72,
+          maxW: 0.76,
+          fontSize: 48,
+          fontWeight: '700',
+          color: '#FFFFFF',
+          strokeColor: '#090A0F'
+        }
+      };
+
+      const state = {
+        templateImg: null,
+        templateDataUrl: null,
+        calibration: JSON.parse(JSON.stringify(defaultCalibration)),
+        people: [], // { id, name, img, zoom, panX, panY }
+        dragMode: null, // 'movePhoto' | 'nw' | 'ne' | 'sw' | 'se' | 'n' | 's' | 'w' | 'e' | 'radius' | 'moveName' | 'nameLeft' | 'nameRight'
+        dragStart: { px: 0, py: 0, box: null, nameBar: null },
+        renderQueued: false
+      };
+
+      /* -----------------------------------------------------------
+         2. DOM REFERENCES
+         ----------------------------------------------------------- */
+      const landingView = document.getElementById('landingView');
+      const studioView = document.getElementById('studioView');
+      const openStudioButtons = document.querySelectorAll('[data-open-studio]');
+      const studioHomeBtn = document.getElementById('studioHomeBtn');
+      const backToLandingBtn = document.getElementById('backToLandingBtn');
+      const resetAllBtn = document.getElementById('resetAllBtn');
+
+      const templateInput = document.getElementById('templateInput');
+      const templateDropZone = document.getElementById('templateDropZone');
+      const calibrationContainer = document.getElementById('calibrationContainer');
+      const calibrationCanvas = document.getElementById('calibrationCanvas');
+      const calCtx = calibrationCanvas.getContext('2d');
+
+      const tabPhotoBtn = document.getElementById('tabPhotoBtn');
+      const tabNameBtn = document.getElementById('tabNameBtn');
+      const photoControlsPanel = document.getElementById('photoControlsPanel');
+      const nameControlsPanel = document.getElementById('nameControlsPanel');
+
+      const photoXSlider = document.getElementById('photoXSlider');
+      const photoYSlider = document.getElementById('photoYSlider');
+      const photoWSlider = document.getElementById('photoWSlider');
+      const photoHSlider = document.getElementById('photoHSlider');
+      const photoRSlider = document.getElementById('photoRSlider');
+      const photoXVal = document.getElementById('photoXVal');
+      const photoYVal = document.getElementById('photoYVal');
+      const photoWVal = document.getElementById('photoWVal');
+      const photoHVal = document.getElementById('photoHVal');
+      const photoRVal = document.getElementById('photoRVal');
+
+      const nameXSlider = document.getElementById('nameXSlider');
+      const nameYSlider = document.getElementById('nameYSlider');
+      const nameWSlider = document.getElementById('nameWSlider');
+      const fontSizeSlider = document.getElementById('fontSizeSlider');
+      const fontWeightSelect = document.getElementById('fontWeightSelect');
+      const textColorPicker = document.getElementById('textColorPicker');
+      const strokeColorPicker = document.getElementById('strokeColorPicker');
+      const nameXVal = document.getElementById('nameXVal');
+      const nameYVal = document.getElementById('nameYVal');
+      const nameWVal = document.getElementById('nameWVal');
+      const fontSizeVal = document.getElementById('fontSizeVal');
+      const autoDetectBtn = document.getElementById('autoDetectBtn');
+
+      const bulkPhotosInput = document.getElementById('bulkPhotosInput');
+      const photosDropZone = document.getElementById('photosDropZone');
+      const toggleBulkNamesBtn = document.getElementById('toggleBulkNamesBtn');
+      const bulkNamesDrawer = document.getElementById('bulkNamesDrawer');
+      const closeBulkNamesBtn = document.getElementById('closeBulkNamesBtn');
+      const bulkNamesTextarea = document.getElementById('bulkNamesTextarea');
+      const applyBulkNamesBtn = document.getElementById('applyBulkNamesBtn');
+      const peopleList = document.getElementById('peopleList');
+      const emptyPeopleState = document.getElementById('emptyPeopleState');
+      const step2GenerateBtn = document.getElementById('step2GenerateBtn');
+      const step2GenerateLabel = document.getElementById('step2GenerateLabel');
+      const step2GenerateHint = document.getElementById('step2GenerateHint');
+
+      const step3Section = document.getElementById('step3Section');
+      const step3GenerateBtn = document.getElementById('step3GenerateBtn');
+      const generationStatusBar = document.getElementById('generationStatusBar');
+      const generationStatusText = document.getElementById('generationStatusText');
+      const generationStatusPct = document.getElementById('generationStatusPct');
+      const exportFormatSelect = document.getElementById('exportFormatSelect');
+      const downloadAllZipBtn = document.getElementById('downloadAllZipBtn');
+      const postersGrid = document.getElementById('postersGrid');
+      const emptyPostersState = document.getElementById('emptyPostersState');
+      const headerPosterCount = document.getElementById('headerPosterCount');
+      const zipProgressBarWrap = document.getElementById('zipProgressBarWrap');
+      const zipProgressBar = document.getElementById('zipProgressBar');
+      const toastBanner = document.getElementById('toastBanner');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastBanner) return;
+        toastBanner.textContent = msg;
+        toastBanner.classList.remove('opacity-0');
+        toastBanner.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBanner.classList.remove('opacity-100');
+          toastBanner.classList.add('opacity-0');
+        }, 2600);
+      }
+
+      /* -----------------------------------------------------------
+         3. VIEW SWITCHING (LANDING <-> STUDIO)
+         ----------------------------------------------------------- */
+      function openStudio() {
+        landingView.classList.add('hidden');
+        studioView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (state.templateImg) {
+          drawCalibrationCanvas();
+        }
+      }
+
+      function openLanding() {
+        studioView.classList.add('hidden');
+        landingView.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      openStudioButtons.forEach((btn) => btn.addEventListener('click', openStudio));
+      if (studioHomeBtn) studioHomeBtn.addEventListener('click', openLanding);
+      if (backToLandingBtn) backToLandingBtn.addEventListener('click', openLanding);
+
+      /* -----------------------------------------------------------
+         4. CALIBRATION PERSISTENCE (LOCALSTORAGE)
+         ----------------------------------------------------------- */
+      function saveCalibration() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.calibration));
+        } catch (err) {
+          // Ignore storage quota errors
+        }
+      }
+
+      function loadSavedCalibration() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.photoBox && parsed.nameBar) {
+            state.calibration.photoBox = { ...defaultCalibration.photoBox, ...parsed.photoBox };
+            state.calibration.nameBar = { ...defaultCalibration.nameBar, ...parsed.nameBar };
+          }
+        } catch (err) {
+          // Fallback to defaults
+        }
+      }
+
+      function syncSlidersFromCalibration() {
+        const pb = state.calibration.photoBox;
+        const nb = state.calibration.nameBar;
+
+        photoXSlider.value = (pb.x * 100).toFixed(1);
+        photoYSlider.value = (pb.y * 100).toFixed(1);
+        photoWSlider.value = (pb.w * 100).toFixed(1);
+        photoHSlider.value = (pb.h * 100).toFixed(1);
+        photoRSlider.value = Math.round(pb.radiusPct);
+
+        photoXVal.textContent = `${Math.round(pb.x * 100)}%`;
+        photoYVal.textContent = `${Math.round(pb.y * 100)}%`;
+        photoWVal.textContent = `${Math.round(pb.w * 100)}%`;
+        photoHVal.textContent = `${Math.round(pb.h * 100)}%`;
+        photoRVal.textContent = `${Math.round(pb.radiusPct)}%`;
+
+        nameXSlider.value = (nb.x * 100).toFixed(1);
+        nameYSlider.value = (nb.y * 100).toFixed(1);
+        nameWSlider.value = Math.round(nb.maxW * 100);
+        fontSizeSlider.value = Math.round(nb.fontSize);
+        fontWeightSelect.value = nb.fontWeight;
+        textColorPicker.value = nb.color;
+        strokeColorPicker.value = nb.strokeColor;
+
+        nameXVal.textContent = `${Math.round(nb.x * 100)}%`;
+        nameYVal.textContent = `${Math.round(nb.y * 100)}%`;
+        nameWVal.textContent = `${Math.round(nb.maxW * 100)}%`;
+        fontSizeVal.textContent = `${Math.round(nb.fontSize)}px`;
+      }
+
+      loadSavedCalibration();
+      syncSlidersFromCalibration();
+
+      /* -----------------------------------------------------------
+         5. TEMPLATE UPLOAD & AUTO-CUTOUT DETECTION
+         ----------------------------------------------------------- */
+      function loadImageFromFile(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => resolve({ img, dataUrl: e.target.result });
+            img.onerror = reject;
+            img.src = e.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function autoDetectCutoutSlot(img) {
+        try {
+          const scanW = 240;
+          const aspect = img.naturalHeight / img.naturalWidth;
+          const scanH = Math.max(60, Math.round(scanW * aspect));
+          const off = document.createElement('canvas');
+          off.width = scanW;
+          off.height = scanH;
+          const ctx = off.getContext('2d');
+          ctx.drawImage(img, 0, 0, scanW, scanH);
+          const data = ctx.getImageData(0, 0, scanW, scanH).data;
+
+          let minX = scanW, minY = scanH, maxX = 0, maxY = 0, count = 0;
+          const marginX = Math.floor(scanW * 0.08);
+          const marginY = Math.floor(scanH * 0.08);
+
+          for (let y = marginY; y < scanH - marginY; y++) {
+            for (let x = marginX; x < scanW - marginX; x++) {
+              const idx = (y * scanW + x) * 4;
+              const r = data[idx];
+              const g = data[idx + 1];
+              const b = data[idx + 2];
+              const a = data[idx + 3];
+              const isTransparent = a < 40;
+              const isPureWhiteHole = a > 240 && r > 246 && g > 246 && b > 246;
+              if (isTransparent || isPureWhiteHole) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+                count++;
+              }
+            }
+          }
+
+          const boxW = (maxX - minX) / scanW;
+          const boxH = (maxY - minY) / scanH;
+          if (count > 120 && boxW > 0.14 && boxW < 0.85 && boxH > 0.14 && boxH < 0.85) {
+            state.calibration.photoBox.x = Math.max(0.02, minX / scanW);
+            state.calibration.photoBox.y = Math.max(0.02, minY / scanH);
+            state.calibration.photoBox.w = Math.min(0.92, boxW);
+            state.calibration.photoBox.h = Math.min(0.92, boxH);
+            state.calibration.nameBar.x = Math.min(0.9, Math.max(0.1, state.calibration.photoBox.x + state.calibration.photoBox.w / 2));
+            state.calibration.nameBar.y = Math.min(0.93, state.calibration.photoBox.y + state.calibration.photoBox.h + 0.07);
+            syncSlidersFromCalibration();
+            saveCalibration();
+            showToast('Auto-detected photo slot!');
+          } else {
+            showToast('Using calibrated frame position.');
+          }
+        } catch (err) {
+          showToast('Template loaded.');
+        }
+      }
+
+      async function handleTemplateFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Please select a valid PNG or JPG template image.');
+          return;
+        }
+        try {
+          const { img, dataUrl } = await loadImageFromFile(file);
+          state.templateImg = img;
+          state.templateDataUrl = dataUrl;
+          templateDropZone.classList.add('hidden');
+          calibrationContainer.classList.remove('hidden');
+          autoDetectCutoutSlot(img);
+          drawCalibrationCanvas();
+          renderAllPosterPreviews();
+          showToast('Template uploaded! Drag handles to calibrate.');
+        } catch (err) {
+          showToast('Could not load template image.');
+        }
+      }
+
+      templateInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleTemplateFile(e.target.files[0]);
+        }
+      });
+
+      templateDropZone.addEventListener('click', () => templateInput.click());
+      templateDropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        templateDropZone.classList.add('border-[#A855F7]', 'bg-[#7C3AED]/10');
+      });
+      templateDropZone.addEventListener('dragleave', () => {
+        templateDropZone.classList.remove('border-[#A855F7]', 'bg-[#7C3AED]/10');
+      });
+      templateDropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        templateDropZone.classList.remove('border-[#A855F7]', 'bg-[#7C3AED]/10');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleTemplateFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      autoDetectBtn.addEventListener('click', () => {
+        if (!state.templateImg) return;
+        autoDetectCutoutSlot(state.templateImg);
+        drawCalibrationCanvas();
+        scheduleRenderPosters();
+      });
+
+      /* -----------------------------------------------------------
+         6. INTERACTIVE 8-HANDLE + DIAGONAL CALIBRATION CANVAS
+         ----------------------------------------------------------- */
+      function drawRoundedRectPath(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h - radius);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        ctx.lineTo(x + radius, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      function getCalibrationHandlePositions(cw, ch) {
+        const pb = state.calibration.photoBox;
+        const nb = state.calibration.nameBar;
+        const px = pb.x * cw;
+        const py = pb.y * ch;
+        const pw = pb.w * cw;
+        const ph = pb.h * ch;
+        const minSide = Math.min(pw, ph);
+        const radiusPx = (pb.radiusPct / 50) * (minSide / 2);
+
+        const diagOffset = Math.max(12, radiusPx * 0.72);
+        const diagX = px + Math.min(pw * 0.45, diagOffset);
+        const diagY = py + Math.min(ph * 0.45, diagOffset);
+
+        const nx = nb.x * cw;
+        const ny = nb.y * ch;
+        const nw = nb.maxW * cw;
+
+        return {
+          px, py, pw, ph, radiusPx,
+          nwCorner: { x: px, y: py },
+          neCorner: { x: px + pw, y: py },
+          swCorner: { x: px, y: py + ph },
+          seCorner: { x: px + pw, y: py + ph },
+          nEdge: { x: px + pw / 2, y: py },
+          sEdge: { x: px + pw / 2, y: py + ph },
+          wEdge: { x: px, y: py + ph / 2 },
+          eEdge: { x: px + pw, y: py + ph / 2 },
+          diagHandle: { x: diagX, y: diagY },
+          nameCenter: { x: nx, y: ny },
+          nameLeft: { x: nx - nw / 2, y: ny },
+          nameRight: { x: nx + nw / 2, y: ny },
+          nameWidthPx: nw
+        };
+      }
+
+      function drawCalibrationCanvas() {
+        if (!state.templateImg) return;
+        const img = state.templateImg;
+        const displayW = 540;
+        const displayH = Math.round(displayW * (img.naturalHeight / img.naturalWidth));
+        calibrationCanvas.width = displayW;
+        calibrationCanvas.height = displayH;
+
+        calCtx.clearRect(0, 0, displayW, displayH);
+        calCtx.drawImage(img, 0, 0, displayW, displayH);
+
+        // Subtle dim overlay outside photo frame
+        calCtx.fillStyle = 'rgba(9, 10, 15, 0.34)';
+        calCtx.fillRect(0, 0, displayW, displayH);
+
+        const h = getCalibrationHandlePositions(displayW, displayH);
+
+        // Reveal clean cutout preview inside photo frame
+        calCtx.save();
+        drawRoundedRectPath(calCtx, h.px, h.py, h.pw, h.ph, h.radiusPx);
+        calCtx.clip();
+        calCtx.drawImage(img, 0, 0, displayW, displayH);
+        calCtx.fillStyle = 'rgba(124, 58, 237, 0.14)';
+        calCtx.fillRect(h.px, h.py, h.pw, h.ph);
+        calCtx.restore();
+
+        // Photo Frame Border
+        calCtx.save();
+        drawRoundedRectPath(calCtx, h.px, h.py, h.pw, h.ph, h.radiusPx);
+        calCtx.strokeStyle = '#F4F4F5';
+        calCtx.lineWidth = 2.2;
+        calCtx.setLineDash([6, 4]);
+        calCtx.stroke();
+        calCtx.restore();
+
+        // Diagonal Roundness Guide Line & Amber Handle
+        calCtx.beginPath();
+        calCtx.moveTo(h.px, h.py);
+        calCtx.lineTo(h.diagHandle.x, h.diagHandle.y);
+        calCtx.strokeStyle = '#FBBF24';
+        calCtx.lineWidth = 1.6;
+        calCtx.stroke();
+
+        calCtx.beginPath();
+        calCtx.arc(h.diagHandle.x, h.diagHandle.y, 7.5, 0, Math.PI * 2);
+        calCtx.fillStyle = '#FBBF24';
+        calCtx.fill();
+        calCtx.strokeStyle = '#090A0F';
+        calCtx.lineWidth = 2;
+        calCtx.stroke();
+
+        // 4 Corner Handles
+        const corners = [h.nwCorner, h.neCorner, h.swCorner, h.seCorner];
+        corners.forEach((pt) => {
+          calCtx.beginPath();
+          calCtx.arc(pt.x, pt.y, 6.5, 0, Math.PI * 2);
+          calCtx.fillStyle = '#F4F4F5';
+          calCtx.fill();
+          calCtx.strokeStyle = '#7C3AED';
+          calCtx.lineWidth = 2;
+          calCtx.stroke();
+        });
+
+        // 4 Edge Pill Handles (Top, Bottom, Left, Right)
+        const drawPill = (cx, cy, horiz) => {
+          calCtx.beginPath();
+          const rw = horiz ? 18 : 6;
+          const rh = horiz ? 6 : 18;
+          drawRoundedRectPath(calCtx, cx - rw / 2, cy - rh / 2, rw, rh, 3);
+          calCtx.fillStyle = '#D9DCE5';
+          calCtx.fill();
+          calCtx.strokeStyle = '#090A0F';
+          calCtx.lineWidth = 1.5;
+          calCtx.stroke();
+        };
+        drawPill(h.nEdge.x, h.nEdge.y, true);
+        drawPill(h.sEdge.x, h.sEdge.y, true);
+        drawPill(h.wEdge.x, h.wEdge.y, false);
+        drawPill(h.eEdge.x, h.eEdge.y, false);
+
+        // Name Bar Guide & Handles
+        const barH = 30;
+        const barX = h.nameLeft.x;
+        const barY = h.nameCenter.y - barH / 2;
+        calCtx.save();
+        drawRoundedRectPath(calCtx, barX, barY, h.nameWidthPx, barH, 8);
+        calCtx.fillStyle = 'rgba(16, 185, 129, 0.22)';
+        calCtx.fill();
+        calCtx.strokeStyle = '#34D399';
+        calCtx.lineWidth = 1.8;
+        calCtx.stroke();
+
+        calCtx.fillStyle = '#ECFDF5';
+        calCtx.font = '700 12px Poppins, Noto Sans Kannada, sans-serif';
+        calCtx.textAlign = 'center';
+        calCtx.textBaseline = 'middle';
+        calCtx.fillText('SAMPLE NAME / ಹೆಸರು', h.nameCenter.x, h.nameCenter.y);
+        calCtx.restore();
+
+        // Name Left/Right Width Handles
+        [h.nameLeft, h.nameRight].forEach((pt) => {
+          calCtx.beginPath();
+          calCtx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+          calCtx.fillStyle = '#34D399';
+          calCtx.fill();
+          calCtx.strokeStyle = '#090A0F';
+          calCtx.lineWidth = 1.8;
+          calCtx.stroke();
+        });
+      }
+
+      function getCanvasPointerPos(e) {
+        const rect = calibrationCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const x = ((clientX - rect.left) / rect.width) * calibrationCanvas.width;
+        const y = ((clientY - rect.top) / rect.height) * calibrationCanvas.height;
+        return { x, y };
+      }
+
+      function hitDist(a, b) {
+        return Math.hypot(a.x - b.x, a.y - b.y);
+      }
+
+      function onCalibrationPointerDown(e) {
+        if (!state.templateImg) return;
+        const pos = getCanvasPointerPos(e);
+        const cw = calibrationCanvas.width;
+        const ch = calibrationCanvas.height;
+        const h = getCalibrationHandlePositions(cw, ch);
+        const tol = 16;
+
+        let mode = null;
+        if (hitDist(pos, h.diagHandle) <= tol) mode = 'radius';
+        else if (hitDist(pos, h.nwCorner) <= tol) mode = 'nw';
+        else if (hitDist(pos, h.neCorner) <= tol) mode = 'ne';
+        else if (hitDist(pos, h.swCorner) <= tol) mode = 'sw';
+        else if (hitDist(pos, h.seCorner) <= tol) mode = 'se';
+        else if (hitDist(pos, h.nEdge) <= tol) mode = 'n';
+        else if (hitDist(pos, h.sEdge) <= tol) mode = 's';
+        else if (hitDist(pos, h.wEdge) <= tol) mode = 'w';
+        else if (hitDist(pos, h.eEdge) <= tol) mode = 'e';
+        else if (hitDist(pos, h.nameLeft) <= tol) mode = 'nameLeft';
+        else if (hitDist(pos, h.nameRight) <= tol) mode = 'nameRight';
+        else if (
+          pos.x >= h.nameLeft.x &&
+          pos.x <= h.nameRight.x &&
+          Math.abs(pos.y - h.nameCenter.y) <= 18
+        ) {
+          mode = 'moveName';
+        } else if (
+          pos.x >= h.px &&
+          pos.x <= h.px + h.pw &&
+          pos.y >= h.py &&
+          pos.y <= h.py + h.ph
+        ) {
+          mode = 'movePhoto';
+        }
+
+        if (mode) {
+          e.preventDefault();
+          state.dragMode = mode;
+          state.dragStart = {
+            px: pos.x / cw,
+            py: pos.y / ch,
+            box: { ...state.calibration.photoBox },
+            nameBar: { ...state.calibration.nameBar }
+          };
+        }
+      }
+
+      function onCalibrationPointerMove(e) {
+        if (!state.dragMode || !state.templateImg) return;
+        e.preventDefault();
+        const pos = getCanvasPointerPos(e);
+        const cw = calibrationCanvas.width;
+        const ch = calibrationCanvas.height;
+        const nx = pos.x / cw;
+        const ny = pos.y / ch;
+        const dx = nx - state.dragStart.px;
+        const dy = ny - state.dragStart.py;
+        const b = state.dragStart.box;
+        const pb = state.calibration.photoBox;
+        const nb = state.calibration.nameBar;
+        const minSize = 0.08;
+
+        switch (state.dragMode) {
+          case 'movePhoto':
+            pb.x = Math.min(1 - b.w, Math.max(0, b.x + dx));
+            pb.y = Math.min(1 - b.h, Math.max(0, b.y + dy));
+            break;
+          case 'e':
+            pb.w = Math.min(1 - b.x, Math.max(minSize, b.w + dx));
+            break;
+          case 'w': {
+            const newX = Math.min(b.x + b.w - minSize, Math.max(0, b.x + dx));
+            pb.w = b.w + (b.x - newX);
+            pb.x = newX;
+            break;
+          }
+          case 's':
+            pb.h = Math.min(1 - b.y, Math.max(minSize, b.h + dy));
+            break;
+          case 'n': {
+            const newY = Math.min(b.y + b.h - minSize, Math.max(0, b.y + dy));
+            pb.h = b.h + (b.y - newY);
+            pb.y = newY;
+            break;
+          }
+          case 'se':
+            pb.w = Math.min(1 - b.x, Math.max(minSize, b.w + dx));
+            pb.h = Math.min(1 - b.y, Math.max(minSize, b.h + dy));
+            break;
+          case 'ne': {
+            pb.w = Math.min(1 - b.x, Math.max(minSize, b.w + dx));
+            const newY = Math.min(b.y + b.h - minSize, Math.max(0, b.y + dy));
+            pb.h = b.h + (b.y - newY);
+            pb.y = newY;
+            break;
+          }
+          case 'sw': {
+            const newX = Math.min(b.x + b.w - minSize, Math.max(0, b.x + dx));
+            pb.w = b.w + (b.x - newX);
+            pb.x = newX;
+            pb.h = Math.min(1 - b.y, Math.max(minSize, b.h + dy));
+            break;
+          }
+          case 'nw': {
+            const newX = Math.min(b.x + b.w - minSize, Math.max(0, b.x + dx));
+            const newY = Math.min(b.y + b.h - minSize, Math.max(0, b.y + dy));
+            pb.w = b.w + (b.x - newX);
+            pb.h = b.h + (b.y - newY);
+            pb.x = newX;
+            pb.y = newY;
+            break;
+          }
+          case 'radius': {
+            const relX = Math.max(0, pos.x - pb.x * cw);
+            const relY = Math.max(0, pos.y - pb.y * ch);
+            const diagDist = Math.hypot(relX, relY);
+            const maxDiag = Math.min(pb.w * cw, pb.h * ch) * 0.5;
+            const pct = Math.min(50, Math.max(0, Math.round((diagDist / Math.max(1, maxDiag)) * 50)));
+            pb.radiusPct = pct;
+            break;
+          }
+          case 'moveName':
+            nb.x = Math.min(0.95, Math.max(0.05, state.dragStart.nameBar.x + dx));
+            nb.y = Math.min(0.96, Math.max(0.04, state.dragStart.nameBar.y + dy));
+            break;
+          case 'nameLeft':
+          case 'nameRight': {
+            const halfW = Math.abs(nx - nb.x);
+            nb.maxW = Math.min(0.98, Math.max(0.15, halfW * 2));
+            break;
+          }
+        }
+
+        syncSlidersFromCalibration();
+        drawCalibrationCanvas();
+        scheduleRenderPosters();
+      }
+
+      function onCalibrationPointerUp() {
+        if (state.dragMode) {
+          state.dragMode = null;
+          saveCalibration();
+          scheduleRenderPosters();
+        }
+      }
+
+      calibrationCanvas.addEventListener('mousedown', onCalibrationPointerDown);
+      window.addEventListener('mousemove', onCalibrationPointerMove);
+      window.addEventListener('mouseup', onCalibrationPointerUp);
+
+      calibrationCanvas.addEventListener('touchstart', onCalibrationPointerDown, { passive: false });
+      window.addEventListener('touchmove', onCalibrationPointerMove, { passive: false });
+      window.addEventListener('touchend', onCalibrationPointerUp);
+
+      /* -----------------------------------------------------------
+         7. CALIBRATION TABS & PRECISION SLIDERS
+         ----------------------------------------------------------- */
+      tabPhotoBtn.addEventListener('click', () => {
+        tabPhotoBtn.classList.add('bg-[#252630]', 'text-[#F4F4F5]');
+        tabPhotoBtn.classList.remove('text-[#D9DCE5]/65');
+        tabNameBtn.classList.remove('bg-[#252630]', 'text-[#F4F4F5]');
+        tabNameBtn.classList.add('text-[#D9DCE5]/65');
+        photoControlsPanel.classList.remove('hidden');
+        nameControlsPanel.classList.add('hidden');
+      });
+
+      tabNameBtn.addEventListener('click', () => {
+        tabNameBtn.classList.add('bg-[#252630]', 'text-[#F4F4F5]');
+        tabNameBtn.classList.remove('text-[#D9DCE5]/65');
+        tabPhotoBtn.classList.remove('bg-[#252630]', 'text-[#F4F4F5]');
+        tabPhotoBtn.classList.add('text-[#D9DCE5]/65');
+        nameControlsPanel.classList.remove('hidden');
+        photoControlsPanel.classList.add('hidden');
+      });
+
+      function bindCalibrationInputs() {
+        const updateFromInputs = () => {
+          const pb = state.calibration.photoBox;
+          const nb = state.calibration.nameBar;
+          pb.x = parseFloat(photoXSlider.value) / 100;
+          pb.y = parseFloat(photoYSlider.value) / 100;
+          pb.w = parseFloat(photoWSlider.value) / 100;
+          pb.h = parseFloat(photoHSlider.value) / 100;
+          pb.radiusPct = parseFloat(photoRSlider.value);
+
+          nb.x = parseFloat(nameXSlider.value) / 100;
+          nb.y = parseFloat(nameYSlider.value) / 100;
+          nb.maxW = parseFloat(nameWSlider.value) / 100;
+          nb.fontSize = parseFloat(fontSizeSlider.value);
+          nb.fontWeight = fontWeightSelect.value;
+          nb.color = textColorPicker.value;
+          nb.strokeColor = strokeColorPicker.value;
+
+          syncSlidersFromCalibration();
+          saveCalibration();
+          drawCalibrationCanvas();
+          scheduleRenderPosters();
+        };
+
+        [
+          photoXSlider, photoYSlider, photoWSlider, photoHSlider, photoRSlider,
+          nameXSlider, nameYSlider, nameWSlider, fontSizeSlider,
+          fontWeightSelect, textColorPicker, strokeColorPicker
+        ].forEach((el) => el.addEventListener('input', updateFromInputs));
+      }
+      bindCalibrationInputs();
+
+      /* -----------------------------------------------------------
+         8. BULK PHOTOS & MULTILINGUAL NAMES
+         ----------------------------------------------------------- */
+      function cleanFilenameToName(filename) {
+        return filename
+          .replace(/\.[^/.]+$/, '')
+          .replace(/[_-]+/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      async function handleBulkPhotos(fileList) {
+        const files = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
+        if (!files.length) return;
+
+        for (const file of files) {
+          try {
+            const { img } = await loadImageFromFile(file);
+            state.people.push({
+              id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+              name: cleanFilenameToName(file.name) || `Member ${state.people.length + 1}`,
+              img,
+              zoom: 1.0,
+              panX: 0,
+              panY: -0.14
+            });
+          } catch (err) {
+            // Skip unreadable image
+          }
+        }
+
+        renderPeopleList();
+        renderAllPosterPreviews();
+        showToast(`Added ${files.length} portrait${files.length > 1 ? 's' : ''}!`);
+      }
+
+      bulkPhotosInput.addEventListener('change', (e) => {
+        if (e.target.files) {
+          handleBulkPhotos(e.target.files);
+          e.target.value = '';
+        }
+      });
+
+      photosDropZone.addEventListener('click', () => bulkPhotosInput.click());
+      photosDropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        photosDropZone.classList.add('border-[#A855F7]', 'bg-[#7C3AED]/10');
+      });
+      photosDropZone.addEventListener('dragleave', () => {
+        photosDropZone.classList.remove('border-[#A855F7]', 'bg-[#7C3AED]/10');
+      });
+      photosDropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        photosDropZone.classList.remove('border-[#A855F7]', 'bg-[#7C3AED]/10');
+        if (e.dataTransfer.files) {
+          handleBulkPhotos(e.dataTransfer.files);
+        }
+      });
+
+      toggleBulkNamesBtn.addEventListener('click', () => {
+        bulkNamesDrawer.classList.toggle('hidden');
+      });
+      closeBulkNamesBtn.addEventListener('click', () => {
+        bulkNamesDrawer.classList.add('hidden');
+      });
+
+      applyBulkNamesBtn.addEventListener('click', () => {
+        const lines = bulkNamesTextarea.value
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter(Boolean);
+        if (!lines.length) {
+          showToast('Paste at least one name first.');
+          return;
+        }
+        lines.forEach((line, idx) => {
+          if (state.people[idx]) {
+            state.people[idx].name = line;
+          }
+        });
+        renderPeopleList();
+        scheduleRenderPosters();
+        bulkNamesDrawer.classList.add('hidden');
+        showToast(`Applied ${Math.min(lines.length, state.people.length)} names!`);
+      });
+
+      function renderPeopleList() {
+        peopleList.innerHTML = '';
+        if (step2GenerateLabel && step2GenerateHint) {
+          step2GenerateLabel.textContent = state.people.length > 0
+            ? `GENERATE ${state.people.length} POSTER${state.people.length > 1 ? 'S' : ''}`
+            : 'GENERATE POSTERS';
+          step2GenerateHint.textContent = !state.templateImg
+            ? 'Step 1 required: Upload a blank banner template first.'
+            : state.people.length === 0
+              ? 'Step 2 required: Add at least one portrait photo above.'
+              : `Ready to generate ${state.people.length} personalized poster${state.people.length > 1 ? 's' : ''}!`;
+        }
+        if (!state.people.length) {
+          peopleList.appendChild(emptyPeopleState);
+          emptyPeopleState.classList.remove('hidden');
+          return;
+        }
+
+        state.people.forEach((person, index) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl bg-[#090A0F]/80 border border-[#252630] p-3 flex flex-col gap-2.5';
+
+          card.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              <img src="${person.img.src}" alt="" class="w-11 h-11 rounded-lg object-cover border border-[#252630] shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#A855F7]">#${index + 1}</span>
+                  <button type="button" data-remove-id="${person.id}" class="text-[11px] text-rose-400 hover:text-rose-300 font-semibold">Remove</button>
+                </div>
+                <input type="text" data-name-id="${person.id}" value="${person.name.replace(/"/g, '&quot;')}"
+                       placeholder="Enter Kannada or English name"
+                       class="w-full rounded-lg bg-[#141620] border border-[#252630] focus:border-[#A855F7] px-2.5 py-1.5 text-xs font-semibold text-[#F4F4F5] focus:outline-none" />
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 pt-1 border-t border-[#252630]/70">
+              <div>
+                <div class="flex justify-between text-[10px] text-[#D9DCE5]/75 mb-0.5"><span>Zoom</span><span>${person.zoom.toFixed(1)}x</span></div>
+                <input type="range" data-zoom-id="${person.id}" min="0.8" max="2.4" step="0.05" value="${person.zoom}" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] text-[#D9DCE5]/75 mb-0.5"><span>Left/Right</span><span>${Math.round(person.panX * 100)}%</span></div>
+                <input type="range" data-panx-id="${person.id}" min="-0.6" max="0.6" step="0.02" value="${person.panX}" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[10px] text-[#D9DCE5]/75 mb-0.5"><span>Up/Down</span><span>${Math.round(person.panY * 100)}%</span></div>
+                <input type="range" data-pany-id="${person.id}" min="-0.6" max="0.6" step="0.02" value="${person.panY}" />
+              </div>
+            </div>
+          `;
+
+          peopleList.appendChild(card);
+        });
+
+        peopleList.querySelectorAll('[data-name-id]').forEach((input) => {
+          input.addEventListener('input', (e) => {
+            const p = state.people.find((item) => item.id === e.target.dataset.nameId);
+            if (p) {
+              p.name = e.target.value;
+              scheduleRenderPosters();
+            }
+          });
+        });
+
+        peopleList.querySelectorAll('[data-zoom-id]').forEach((slider) => {
+          slider.addEventListener('input', (e) => {
+            const p = state.people.find((item) => item.id === e.target.dataset.zoomId);
+            if (p) {
+              p.zoom = parseFloat(e.target.value);
+              e.target.previousElementSibling.lastElementChild.textContent = `${p.zoom.toFixed(1)}x`;
+              scheduleRenderPosters();
+            }
+          });
+        });
+
+        peopleList.querySelectorAll('[data-panx-id]').forEach((slider) => {
+          slider.addEventListener('input', (e) => {
+            const p = state.people.find((item) => item.id === e.target.dataset.panxId);
+            if (p) {
+              p.panX = parseFloat(e.target.value);
+              e.target.previousElementSibling.lastElementChild.textContent = `${Math.round(p.panX * 100)}%`;
+              scheduleRenderPosters();
+            }
+          });
+        });
+
+        peopleList.querySelectorAll('[data-pany-id]').forEach((slider) => {
+          slider.addEventListener('input', (e) => {
+            const p = state.people.find((item) => item.id === e.target.dataset.panyId);
+            if (p) {
+              p.panY = parseFloat(e.target.value);
+              e.target.previousElementSibling.lastElementChild.textContent = `${Math.round(p.panY * 100)}%`;
+              scheduleRenderPosters();
+            }
+          });
+        });
+
+        peopleList.querySelectorAll('[data-remove-id]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            const id = e.target.dataset.removeId;
+            state.people = state.people.filter((item) => item.id !== id);
+            renderPeopleList();
+            scheduleRenderPosters();
+          });
+        });
+      }
+
+      /* -----------------------------------------------------------
+         9. HIGH-SPEED THUMBNAIL & FULL-HD POSTER COMPOSITOR
+         ----------------------------------------------------------- */
+      function templateHasTransparentCutout(tpl, pb) {
+        try {
+          const scanW = 160;
+          const scanH = Math.max(40, Math.round(scanW * (tpl.naturalHeight / tpl.naturalWidth)));
+          const off = document.createElement('canvas');
+          off.width = scanW;
+          off.height = scanH;
+          const octx = off.getContext('2d');
+          octx.drawImage(tpl, 0, 0, scanW, scanH);
+
+          const sx = Math.max(0, Math.floor((pb.x + pb.w * 0.2) * scanW));
+          const sy = Math.max(0, Math.floor((pb.y + pb.h * 0.2) * scanH));
+          const sw = Math.max(4, Math.floor(pb.w * 0.6 * scanW));
+          const sh = Math.max(4, Math.floor(pb.h * 0.6 * scanH));
+          const data = octx.getImageData(sx, sy, sw, sh).data;
+
+          let transparentPixels = 0;
+          const totalPixels = sw * sh;
+          for (let i = 3; i < data.length; i += 4) {
+            if (data[i] < 128) transparentPixels++;
+          }
+          return (transparentPixels / Math.max(1, totalPixels)) > 0.15;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function compositePosterToCanvas(canvas, person, targetWidth) {
+        const tpl = state.templateImg;
+        if (!tpl || !person || !person.img) return;
+
+        const scale = targetWidth / tpl.naturalWidth;
+        const cw = Math.round(targetWidth);
+        const ch = Math.round(tpl.naturalHeight * scale);
+        canvas.width = cw;
+        canvas.height = ch;
+
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, cw, ch);
+
+        const pb = state.calibration.photoBox;
+        const nb = state.calibration.nameBar;
+        const fx = pb.x * cw;
+        const fy = pb.y * ch;
+        const fw = pb.w * cw;
+        const fh = pb.h * ch;
+        const radiusPx = (pb.radiusPct / 50) * (Math.min(fw, fh) / 2);
+
+        const isCutoutPng = templateHasTransparentCutout(tpl, pb);
+
+        const drawPortraitLayer = () => {
+          ctx.save();
+          drawRoundedRectPath(ctx, fx, fy, fw, fh, radiusPx);
+          ctx.clip();
+
+          const pImg = person.img;
+          const baseScale = Math.max(fw / pImg.naturalWidth, fh / pImg.naturalHeight) * person.zoom;
+          const drawW = pImg.naturalWidth * baseScale;
+          const drawH = pImg.naturalHeight * baseScale;
+          const drawX = fx + (fw - drawW) / 2 + person.panX * fw;
+          const drawY = fy + (fh - drawH) / 2 + person.panY * fh;
+
+          ctx.drawImage(pImg, drawX, drawY, drawW, drawH);
+          ctx.restore();
+        };
+
+        if (isCutoutPng) {
+          // Transparent PNG cutout: place portrait behind template frame
+          drawPortraitLayer();
+          ctx.drawImage(tpl, 0, 0, cw, ch);
+        } else {
+          // Opaque JPG/PNG banner: place template first, then portrait cleanly on top
+          ctx.drawImage(tpl, 0, 0, cw, ch);
+          drawPortraitLayer();
+        }
+
+        // Draw Name Typography with Auto-Fit Width & Stroke
+        const text = (person.name || '').trim();
+        if (text) {
+          const maxTextW = nb.maxW * cw;
+          const anchorX = nb.x * cw;
+          const anchorY = nb.y * ch;
+          let fontSize = Math.max(12, Math.round(nb.fontSize * (cw / 1080)));
+
+          ctx.save();
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.font = `${nb.fontWeight} ${fontSize}px 'Noto Sans Kannada', 'Poppins', sans-serif`;
+
+          let measured = ctx.measureText(text).width;
+          if (measured > maxTextW && measured > 0) {
+            fontSize = Math.max(10, Math.floor(fontSize * (maxTextW / measured)));
+            ctx.font = `${nb.fontWeight} ${fontSize}px 'Noto Sans Kannada', 'Poppins', sans-serif`;
+          }
+
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = Math.max(2, Math.round(fontSize * 0.14));
+          ctx.strokeStyle = nb.strokeColor;
+          ctx.strokeText(text, anchorX, anchorY);
+
+          ctx.fillStyle = nb.color;
+          ctx.fillText(text, anchorX, anchorY);
+          ctx.restore();
+        }
+      }
+
+      function scheduleRenderPosters() {
+        if (state.renderQueued) return;
+        state.renderQueued = true;
+        requestAnimationFrame(() => {
+          state.renderQueued = false;
+          renderAllPosterPreviews();
+        });
+      }
+
+      async function triggerExplicitGeneration(scrollToOutput = true) {
+        if (!state.templateImg) {
+          showToast('Please upload a Banner Template in Step 1 first.');
+          templateDropZone.classList.add('border-[#A855F7]', 'bg-[#7C3AED]/10');
+          setTimeout(() => templateDropZone.classList.remove('border-[#A855F7]', 'bg-[#7C3AED]/10'), 1200);
+          return;
+        }
+        if (!state.people.length) {
+          showToast('Please add at least one portrait photo in Step 2 first.');
+          photosDropZone.classList.add('border-[#A855F7]', 'bg-[#7C3AED]/10');
+          setTimeout(() => photosDropZone.classList.remove('border-[#A855F7]', 'bg-[#7C3AED]/10'), 1200);
+          return;
+        }
+
+        zipProgressBarWrap.classList.remove('hidden');
+        zipProgressBar.style.width = '25%';
+        generationStatusBar.classList.remove('hidden');
+        generationStatusText.textContent = `Compositing ${state.people.length} poster${state.people.length > 1 ? 's' : ''}...`;
+        generationStatusPct.textContent = '35%';
+
+        await new Promise((r) => setTimeout(r, 90));
+        zipProgressBar.style.width = '75%';
+        generationStatusPct.textContent = '75%';
+
+        renderAllPosterPreviews();
+        renderPeopleList();
+
+        await new Promise((r) => setTimeout(r, 90));
+        zipProgressBar.style.width = '100%';
+        generationStatusText.textContent = `Generated ${state.people.length} HD poster${state.people.length > 1 ? 's' : ''} ready!`;
+        generationStatusPct.textContent = '100%';
+
+        if (scrollToOutput && step3Section) {
+          step3Section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          step3Section.classList.add('ring-2', 'ring-[#A855F7]');
+          setTimeout(() => step3Section.classList.remove('ring-2', 'ring-[#A855F7]'), 1100);
+        }
+
+        showToast(`Generated ${state.people.length} poster${state.people.length > 1 ? 's' : ''}!`);
+
+        setTimeout(() => {
+          zipProgressBarWrap.classList.add('hidden');
+          zipProgressBar.style.width = '0%';
+          generationStatusBar.classList.add('hidden');
+        }, 1600);
+      }
+
+      if (step2GenerateBtn) {
+        step2GenerateBtn.addEventListener('click', () => triggerExplicitGeneration(true));
+      }
+      if (step3GenerateBtn) {
+        step3GenerateBtn.addEventListener('click', () => triggerExplicitGeneration(false));
+      }
+
+      function renderAllPosterPreviews() {
+        const ready = Boolean(state.templateImg && state.people.length > 0);
+        headerPosterCount.textContent = ready ? String(state.people.length) : '0';
+        downloadAllZipBtn.disabled = !ready;
+        if (step2GenerateLabel && step2GenerateHint) {
+          step2GenerateLabel.textContent = state.people.length > 0
+            ? `GENERATE ${state.people.length} POSTER${state.people.length > 1 ? 'S' : ''}`
+            : 'GENERATE POSTERS';
+          step2GenerateHint.textContent = !state.templateImg
+            ? 'Step 1 required: Upload a blank banner template first.'
+            : state.people.length === 0
+              ? 'Step 2 required: Add at least one portrait photo above.'
+              : `Ready to generate ${state.people.length} personalized poster${state.people.length > 1 ? 's' : ''}!`;
+        }
+
+        postersGrid.innerHTML = '';
+        if (!ready) {
+          postersGrid.appendChild(emptyPostersState);
+          emptyPostersState.classList.remove('hidden');
+          return;
+        }
+
+        state.people.forEach((person, idx) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl bg-[#090A0F]/85 border border-[#252630] overflow-hidden flex flex-col';
+
+          const canvas = document.createElement('canvas');
+          canvas.className = 'w-full h-auto block';
+          compositePosterToCanvas(canvas, person, 460);
+
+          const footer = document.createElement('div');
+          footer.className = 'p-2.5 flex items-center justify-between gap-2 bg-[#11131B] border-t border-[#252630]';
+          footer.innerHTML = `
+            <span class="text-[11px] font-semibold text-[#F4F4F5] truncate">${idx + 1}. ${person.name || 'Untitled'}</span>
+            <button type="button" class="px-2.5 py-1 rounded-lg bg-[#252630] hover:bg-[#7C3AED] text-[10.5px] font-bold uppercase tracking-wider text-[#F4F4F5] shrink-0 transition">
+              Save
+            </button>
+          `;
+
+          footer.querySelector('button').addEventListener('click', () => downloadSinglePoster(person, idx));
+
+          card.appendChild(canvas);
+          card.appendChild(footer);
+          postersGrid.appendChild(card);
+        });
+      }
+
+      /* -----------------------------------------------------------
+         10. FULL-HD SINGLE & BULK ZIP EXPORT
+         ----------------------------------------------------------- */
+      function sanitizeDownloadName(str, fallback) {
+        const cleaned = (str || '').replace(/[\\/:*?"<>|]/g, '').trim();
+        return cleaned || fallback;
+      }
+
+      function renderFullResolutionBlob(person, format) {
+        return new Promise((resolve) => {
+          const off = document.createElement('canvas');
+          compositePosterToCanvas(off, person, state.templateImg.naturalWidth);
+          const mime = format === 'png' ? 'image/png' : 'image/jpeg';
+          const quality = format === 'png' ? 1.0 : 0.93;
+          off.toBlob((blob) => resolve(blob), mime, quality);
+        });
+      }
+
+      async function downloadSinglePoster(person, index) {
+        if (!state.templateImg) return;
+        const fmt = exportFormatSelect.value;
+        const blob = await renderFullResolutionBlob(person, fmt);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${index + 1}_${sanitizeDownloadName(person.name, 'Poster')}.${fmt}`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Saved ${person.name || 'Poster'} (${fmt.toUpperCase()})`);
+      }
+
+      downloadAllZipBtn.addEventListener('click', async () => {
+        if (!state.templateImg || !state.people.length) return;
+        if (typeof JSZip === 'undefined') {
+          showToast('JSZip library is still loading. Please try again.');
+          return;
+        }
+
+        const fmt = exportFormatSelect.value;
+        const zip = new JSZip();
+        downloadAllZipBtn.disabled = true;
+        downloadAllZipBtn.textContent = 'Packaging ZIP...';
+        zipProgressBarWrap.classList.remove('hidden');
+        zipProgressBar.style.width = '5%';
+
+        try {
+          for (let i = 0; i < state.people.length; i++) {
+            const person = state.people[i];
+            const blob = await renderFullResolutionBlob(person, fmt);
+            const filename = `${String(i + 1).padStart(2, '0')}_${sanitizeDownloadName(person.name, 'Member')}.${fmt}`;
+            zip.file(filename, blob);
+            const pct = Math.round(((i + 1) / state.people.length) * 85);
+            zipProgressBar.style.width = `${pct}%`;
+          }
+
+          const zipBlob = await zip.generateAsync({ type: 'blob' }, (meta) => {
+            zipProgressBar.style.width = `${85 + Math.round(meta.percent * 0.15)}%`;
+          });
+
+          const url = URL.createObjectURL(zipBlob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `AURVEX_${state.people.length}_Posters.zip`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast(`Downloaded AURVEX_${state.people.length}_Posters.zip!`);
+        } catch (err) {
+          showToast('ZIP export encountered an error. Try JPG format for large batches.');
+        } finally {
+          downloadAllZipBtn.disabled = false;
+          downloadAllZipBtn.textContent = 'Download All (ZIP)';
+          setTimeout(() => {
+            zipProgressBarWrap.classList.add('hidden');
+            zipProgressBar.style.width = '0%';
+          }, 700);
+        }
+      });
+
+      resetAllBtn.addEventListener('click', () => {
+        state.templateImg = null;
+        state.templateDataUrl = null;
+        state.people = [];
+        state.calibration = JSON.parse(JSON.stringify(defaultCalibration));
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+        syncSlidersFromCalibration();
+        calibrationContainer.classList.add('hidden');
+        templateDropZone.classList.remove('hidden');
+        templateInput.value = '';
+        renderPeopleList();
+        renderAllPosterPreviews();
+        showToast('Workspace reset to defaults.');
+      });
+
+      /* -----------------------------------------------------------
+         11. INTERACTIVE LIQUID WAVE CANVAS ON LANDING PAGE
+         ----------------------------------------------------------- */
+      (function initLiquidRippleCanvas() {
+        const canvas = document.getElementById('liquidRippleCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let w = 0, h = 0;
+        const pointer = { x: -999, y: -999, active: false };
+        const ripples = [];
+
+        function resize() {
+          w = canvas.width = window.innerWidth;
+          h = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        window.addEventListener('mousemove', (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+          if (ripples.length < 18 && Math.random() > 0.55) {
+            ripples.push({ x: e.clientX, y: e.clientY, r: 8, alpha: 0.35 });
+          }
+        });
+
+        function animate() {
+          if (!landingView.classList.contains('hidden')) {
+            ctx.clearRect(0, 0, w, h);
+
+            if (pointer.active) {
+              const grad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 240);
+              grad.addColorStop(0, 'rgba(168, 85, 247, 0.16)');
+              grad.addColorStop(0.5, 'rgba(124, 58, 237, 0.06)');
+              grad.addColorStop(1, 'rgba(9, 10, 15, 0)');
+              ctx.fillStyle = grad;
+              ctx.fillRect(0, 0, w, h);
+            }
+
+            for (let i = ripples.length - 1; i >= 0; i--) {
+              const rp = ripples[i];
+              rp.r += 2.2;
+              rp.alpha *= 0.96;
+              ctx.beginPath();
+              ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+              ctx.strokeStyle = `rgba(217, 220, 229, ${rp.alpha})`;
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+              if (rp.alpha < 0.015) ripples.splice(i, 1);
+            }
+          }
+          requestAnimationFrame(animate);
+        }
+        animate();
+      })();
+
+      /* -----------------------------------------------------------
+         12. MOUSE-TRACKING 3D PURPLE ROBOT MASCOT (BOTH PAGES)
+         ----------------------------------------------------------- */
+      (function initRobotMascot() {
+        const widget = document.getElementById('aurvexBotWidget');
+        const head = document.getElementById('aurvexBotHead');
+        const visor = document.getElementById('aurvexBotVisor');
+        const torso = document.getElementById('aurvexBotTorso');
+        const eyes = document.getElementById('aurvexBotEyes');
+        const leftPupil = document.getElementById('botLeftPupil');
+        const rightPupil = document.getElementById('botRightPupil');
+        const trigger = document.getElementById('aurvexBotTrigger');
+        const bubble = document.getElementById('aurvexBotBubble');
+        const msgEl = document.getElementById('aurvexBotMessage');
+        const actionBtn = document.getElementById('aurvexBotActionBtn');
+        const closeBtn = document.getElementById('aurvexBotCloseBubble');
+
+        if (!widget || !head || !eyes) return;
+
+        let targetX = 0, targetY = 0, currX = 0, currY = 0;
+        let bubbleOpen = false;
+
+        function updatePointer(clientX, clientY) {
+          const vw = Math.max(1, window.innerWidth);
+          const vh = Math.max(1, window.innerHeight);
+
+          // Compute exact vector from the robot's eyes toward the mouse/touch cursor
+          const rect = trigger.getBoundingClientRect();
+          const eyeCenterX = rect.left + rect.width * 0.56;
+          const eyeCenterY = rect.top + rect.height * 0.28;
+
+          const dx = clientX - eyeCenterX;
+          const dy = clientY - eyeCenterY;
+          const dist = Math.hypot(dx, dy);
+
+          // Directional angle + distance scaling so eyes look directly toward cursor anywhere on screen
+          const angle = Math.atan2(dy, dx);
+          const reach = Math.min(1, dist / Math.max(220, Math.min(vw, vh) * 0.45));
+          const dirX = Math.cos(angle) * reach;
+          const dirY = Math.sin(angle) * reach;
+
+          const globalX = ((clientX / vw) - 0.5) * 2;
+          const globalY = ((clientY / vh) - 0.5) * 2;
+
+          targetX = Math.max(-1, Math.min(1, dirX * 0.78 + globalX * 0.22));
+          targetY = Math.max(-1, Math.min(1, dirY * 0.78 + globalY * 0.22));
+        }
+
+        window.addEventListener('pointermove', (e) => updatePointer(e.clientX, e.clientY), { passive: true, capture: true });
+        window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY), { passive: true, capture: true });
+        window.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true, capture: true });
+        window.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true, capture: true });
+        document.addEventListener('mouseleave', () => {
+          targetX = 0;
+          targetY = 0;
+        });
+
+        function tickHead() {
+          currX += (targetX - currX) * 0.28;
+          currY += (targetY - currY) * 0.28;
+
+          // Head tilt & 3D shift toward pointer
+          const rotDeg = currX * 20 + currY * 4;
+          const shiftX = currX * 8.5;
+          const shiftY = currY * 7.5;
+          head.style.transform = `translate(${shiftX.toFixed(2)}px, ${shiftY.toFixed(2)}px) rotate(${rotDeg.toFixed(2)}deg)`;
+
+          // Visor subtle depth parallax
+          if (visor) {
+            visor.style.transform = `translate(${(currX * 2.8).toFixed(2)}px, ${(currY * 2.2).toFixed(2)}px)`;
+          }
+
+          // Eye sockets shift inside visor + pupils actively track cursor direction
+          eyes.style.transform = `translate(${(currX * 6.5).toFixed(2)}px, ${(currY * 5.2).toFixed(2)}px)`;
+          const pupilTransform = `translate(${(currX * 3.1).toFixed(2)}px, ${(currY * 2.8).toFixed(2)}px)`;
+          if (leftPupil) leftPupil.style.transform = pupilTransform;
+          if (rightPupil) rightPupil.style.transform = pupilTransform;
+
+          // Torso gentle lean
+          if (torso) {
+            torso.style.transform = `translate(${(currX * 2.8).toFixed(2)}px, ${(currY * 2.0).toFixed(2)}px) rotate(${(currX * 6.0).toFixed(2)}deg)`;
+            torso.style.transformOrigin = '63px 95px';
+          }
+
+          requestAnimationFrame(tickHead);
+        }
+        tickHead();
+
+        function showBubble() {
+          const inStudio = !studioView.classList.contains('hidden');
+          if (inStudio) {
+            msgEl.textContent = 'Tip: Drag the amber corner dot to morph between square and circle, then hit Generate Posters!';
+            actionBtn.textContent = 'Generate Now';
+          } else {
+            msgEl.textContent = 'Hi! Move your cursor anywhere—I track your movement. Click below to launch the AURVEX Poster Studio!';
+            actionBtn.textContent = 'Launch Studio →';
+          }
+          bubble.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+          bubble.style.pointerEvents = 'auto';
+          bubbleOpen = true;
+        }
+
+        function hideBubble() {
+          bubble.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+          bubble.style.pointerEvents = 'none';
+          bubbleOpen = false;
+        }
+
+        trigger.addEventListener('click', () => {
+          if (bubbleOpen) hideBubble();
+          else showBubble();
+        });
+
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          hideBubble();
+        });
+
+        actionBtn.addEventListener('click', () => {
+          const inStudio = !studioView.classList.contains('hidden');
+          hideBubble();
+          if (inStudio) {
+            triggerExplicitGeneration(true);
+          } else {
+            openStudio();
+          }
+        });
+      })();
+    })();
+  </script>
+</body>
+</html>
