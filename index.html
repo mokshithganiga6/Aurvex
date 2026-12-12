@@ -515,44 +515,46 @@
       <!-- ===============================================================
            STEP 1: BANNER TEMPLATE & CALIBRATION (LEFT 4 COLUMNS)
            =============================================================== -->
-      <section class="lg:col-span-4 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col gap-4">
-        <div class="flex items-center justify-between gap-2 border-b border-[#252630] pb-3">
-          <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-lg bg-[#7C3AED] text-[#F4F4F5] font-bold text-xs flex items-center justify-center shadow">1</span>
+      <section class="lg:col-span-4 glass-panel rounded-2xl p-3 sm:p-5 flex flex-col gap-3 sm:gap-4">
+        <div class="flex items-center justify-between gap-2 border-b border-[#252630] pb-2 sm:pb-3">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-[#7C3AED] text-[#F4F4F5] font-bold text-xs flex items-center justify-center shadow">1</span>
             <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] text-[#F4F4F5]">
               1. BANNER TEMPLATE
             </h2>
           </div>
           <label for="templateInput"
-                 class="cursor-pointer px-3 py-1.5 rounded-lg bg-[#252630] hover:bg-[#323442] text-[11px] font-semibold uppercase tracking-wider text-[#F4F4F5] transition">
+                 class="cursor-pointer px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-[#252630] hover:bg-[#323442] text-[10.5px] sm:text-[11px] font-semibold uppercase tracking-wider text-[#F4F4F5] transition">
             Upload
           </label>
-          <input id="templateInput" type="file" accept="image/*" class="hidden" />
+          <input id="templateInput" type="file" accept="image/png, image/jpeg, image/webp" class="hidden" />
         </div>
 
-        <!-- Template Drag-and-Drop Zone (Shown before template upload) -->
+        <!-- Template Drag-and-Drop Zone (Compact on Mobile) -->
         <div id="templateDropZone"
-             class="border-2 border-dashed border-[#252630] hover:border-[#A855F7]/70 rounded-2xl p-6 text-center cursor-pointer bg-[#090A0F]/60 transition group">
-          <div class="w-12 h-12 mx-auto rounded-2xl bg-[#252630]/80 group-hover:bg-[#7C3AED]/25 flex items-center justify-center text-[#D9DCE5] group-hover:text-[#C084FC] mb-3 transition">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+             class="border-2 border-dashed border-[#252630] hover:border-[#A855F7]/70 rounded-xl sm:rounded-2xl p-3.5 sm:p-6 text-center cursor-pointer bg-[#090A0F]/60 transition group flex sm:block items-center justify-center gap-3">
+          <div class="w-9 h-9 sm:w-12 sm:h-12 sm:mx-auto rounded-xl sm:rounded-2xl bg-[#252630]/80 group-hover:bg-[#7C3AED]/25 flex items-center justify-center text-[#D9DCE5] group-hover:text-[#C084FC] sm:mb-3 shrink-0 transition">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </div>
-          <p class="text-xs sm:text-sm font-semibold text-[#F4F4F5]">Drop blank banner template here</p>
-          <p class="text-[11px] text-[#D9DCE5]/60 mt-1">PNG or JPG &bull; Auto-detects photo cutout slot</p>
+          <div class="text-left sm:text-center">
+            <p class="text-xs sm:text-sm font-semibold text-[#F4F4F5]">Drop blank banner template here</p>
+            <p class="text-[10.5px] sm:text-[11px] text-[#D9DCE5]/60 mt-0.5">PNG or JPG &bull; Auto-detects photo slot</p>
+          </div>
         </div>
 
         <!-- Interactive Calibration Canvas Wrapper -->
-        <div id="calibrationContainer" class="hidden flex flex-col gap-3">
-          <div class="relative w-full rounded-xl overflow-hidden border border-[#252630] bg-[#090A0F] flex items-center justify-center">
-            <canvas id="calibrationCanvas" class="block w-full h-auto touch-none cursor-crosshair"></canvas>
+        <div id="calibrationContainer" class="hidden flex flex-col gap-2.5 sm:gap-3">
+          <div class="relative w-full max-h-[240px] sm:max-h-[420px] lg:max-h-none rounded-xl overflow-hidden border border-[#252630] bg-[#090A0F] flex items-center justify-center p-1 sm:p-0">
+            <canvas id="calibrationCanvas" class="block max-w-full max-h-[230px] sm:max-h-[410px] lg:max-h-none w-auto h-auto touch-none cursor-crosshair"></canvas>
           </div>
 
           <!-- Handle Legend -->
-          <div class="flex flex-wrap items-center justify-between gap-2 text-[10.5px] text-[#D9DCE5]/70 px-1">
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#F4F4F5] inline-block"></span> Resize / Edges</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span> Diagonal Circle/Square</span>
-            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span> Name Bar</span>
+          <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] sm:text-[10.5px] text-[#D9DCE5]/70 px-0.5">
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#F4F4F5] inline-block"></span> Resize</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> Circle/Square</span>
+            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> Name Bar</span>
           </div>
 
           <!-- Calibration Tabs: Photo Frame vs Name Bar & Style -->
@@ -697,7 +699,7 @@
                    class="cursor-pointer px-3 py-1.5 rounded-lg bg-[#7C3AED] hover:bg-[#8B5CF6] text-[11px] font-semibold uppercase tracking-wider text-[#F4F4F5] shadow transition">
               + Add Photos
             </label>
-            <input id="bulkPhotosInput" type="file" accept="image/*" multiple class="hidden" />
+            <input id="bulkPhotosInput" type="file" accept="image/png, image/jpeg, image/webp" multiple class="hidden" />
           </div>
         </div>
 
@@ -770,13 +772,13 @@
 
             <select id="exportFormatSelect"
                     class="rounded-lg bg-[#252630] border border-[#D9DCE5]/15 px-2.5 py-1.5 text-xs font-semibold text-[#F4F4F5] focus:outline-none">
-              <option value="png">PNG (HD)</option>
-              <option value="jpg" selected>JPG (Fast)</option>
+              <option value="png" selected>PNG (Ultra HD)</option>
+              <option value="jpg">JPG (98% HD)</option>
             </select>
 
-            <button id="downloadAllZipBtn" type="button" disabled
+            <button id="downloadAllBtn" type="button" disabled
                     class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#F4F4F5] to-[#D9DCE5] disabled:opacity-40 disabled:cursor-not-allowed text-[#090A0F] text-xs font-extrabold uppercase tracking-wider shadow hover:brightness-105 transition">
-              Download All (ZIP)
+              Download All
             </button>
           </div>
         </div>
@@ -1031,7 +1033,7 @@
       const generationStatusText = document.getElementById('generationStatusText');
       const generationStatusPct = document.getElementById('generationStatusPct');
       const exportFormatSelect = document.getElementById('exportFormatSelect');
-      const downloadAllZipBtn = document.getElementById('downloadAllZipBtn');
+      const downloadAllBtn = document.getElementById('downloadAllBtn');
       const postersGrid = document.getElementById('postersGrid');
       const emptyPostersState = document.getElementById('emptyPostersState');
       const headerPosterCount = document.getElementById('headerPosterCount');
@@ -1135,8 +1137,32 @@
       /* -----------------------------------------------------------
          5. TEMPLATE UPLOAD & AUTO-CUTOUT DETECTION
          ----------------------------------------------------------- */
+      const ALLOWED_RASTER_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+      const MAX_IMAGE_BYTES = 15 * 1024 * 1024; // 15 MB per file limit
+
+      function validateRasterImageFile(file) {
+        if (!file || !ALLOWED_RASTER_MIMES.has(file.type)) {
+          return {
+            valid: false,
+            reason: 'Only PNG, JPG, or WebP images are allowed (SVG blocked for security).'
+          };
+        }
+        if (file.size > MAX_IMAGE_BYTES) {
+          return {
+            valid: false,
+            reason: `"${file.name}" exceeds the 15 MB size limit.`
+          };
+        }
+        return { valid: true };
+      }
+
       function loadImageFromFile(file) {
         return new Promise((resolve, reject) => {
+          const check = validateRasterImageFile(file);
+          if (!check.valid) {
+            reject(new Error(check.reason));
+            return;
+          }
           const reader = new FileReader();
           reader.onload = (e) => {
             const img = new Image();
@@ -1205,8 +1231,9 @@
       }
 
       async function handleTemplateFile(file) {
-        if (!file || !file.type.startsWith('image/')) {
-          showToast('Please select a valid PNG or JPG template image.');
+        const check = validateRasterImageFile(file);
+        if (!check.valid) {
+          showToast(check.reason);
           return;
         }
         try {
@@ -1650,10 +1677,18 @@
       }
 
       async function handleBulkPhotos(fileList) {
-        const files = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
-        if (!files.length) return;
+        const rawFiles = Array.from(fileList || []);
+        if (!rawFiles.length) return;
 
-        for (const file of files) {
+        let addedCount = 0;
+        let rejectedReason = '';
+
+        for (const file of rawFiles) {
+          const check = validateRasterImageFile(file);
+          if (!check.valid) {
+            rejectedReason = check.reason;
+            continue;
+          }
           try {
             const { img } = await loadImageFromFile(file);
             state.people.push({
@@ -1664,6 +1699,7 @@
               panX: 0,
               panY: -0.14
             });
+            addedCount++;
           } catch (err) {
             // Skip unreadable image
           }
@@ -1671,7 +1707,11 @@
 
         renderPeopleList();
         renderAllPosterPreviews();
-        showToast(`Added ${files.length} portrait${files.length > 1 ? 's' : ''}!`);
+        if (addedCount > 0) {
+          showToast(`Added ${addedCount} portrait${addedCount > 1 ? 's' : ''}!${rejectedReason ? ' (Skipped invalid/oversized files)' : ''}`);
+        } else if (rejectedReason) {
+          showToast(rejectedReason);
+        }
       }
 
       bulkPhotosInput.addEventListener('change', (e) => {
@@ -1703,29 +1743,59 @@
       closeBulkNamesBtn.addEventListener('click', () => {
         bulkNamesDrawer.classList.add('hidden');
       });
-
       applyBulkNamesBtn.addEventListener('click', () => {
         const lines = bulkNamesTextarea.value
           .split(/\r?\n/)
           .map((l) => l.trim())
           .filter(Boolean);
         if (!lines.length) {
-          showToast('Paste at least one name first.');
+          showToast('Please paste at least one name first.');
           return;
         }
-        lines.forEach((line, idx) => {
+        if (!state.people.length) {
+          showToast('Upload portrait photos first, then apply names.');
+          return;
+        }
+        lines.forEach((name, idx) => {
           if (state.people[idx]) {
-            state.people[idx].name = line;
+            state.people[idx].name = name;
           }
         });
         renderPeopleList();
         scheduleRenderPosters();
         bulkNamesDrawer.classList.add('hidden');
-        showToast(`Applied ${Math.min(lines.length, state.people.length)} names!`);
+        showToast(`Applied ${Math.min(lines.length, state.people.length)} name(s)!`);
       });
 
+      function createSafeSliderCell(labelText, valueText, min, max, step, val, onInput) {
+        const wrap = document.createElement('div');
+        const header = document.createElement('div');
+        header.className = 'flex justify-between text-[10px] text-[#D9DCE5]/75 mb-0.5';
+
+        const lbl = document.createElement('span');
+        lbl.textContent = labelText;
+
+        const valSpan = document.createElement('span');
+        valSpan.textContent = valueText;
+
+        header.appendChild(lbl);
+        header.appendChild(valSpan);
+
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        slider.min = String(min);
+        slider.max = String(max);
+        slider.step = String(step);
+        slider.value = String(val);
+        slider.addEventListener('input', (e) => onInput(e.target.value, valSpan));
+
+        wrap.appendChild(header);
+        wrap.appendChild(slider);
+        return wrap;
+      }
+
       function renderPeopleList() {
-        peopleList.innerHTML = '';
+        peopleList.replaceChildren();
         if (step2GenerateLabel && step2GenerateHint) {
           step2GenerateLabel.textContent = state.people.length > 0
             ? `GENERATE ${state.people.length} POSTER${state.people.length > 1 ? 'S' : ''}`
@@ -1746,88 +1816,84 @@
           const card = document.createElement('div');
           card.className = 'rounded-xl bg-[#090A0F]/80 border border-[#252630] p-3 flex flex-col gap-2.5';
 
-          card.innerHTML = `
-            <div class="flex items-center gap-2.5">
-              <img src="${person.img.src}" alt="" class="w-11 h-11 rounded-lg object-cover border border-[#252630] shrink-0" />
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-[#A855F7]">#${index + 1}</span>
-                  <button type="button" data-remove-id="${person.id}" class="text-[11px] text-rose-400 hover:text-rose-300 font-semibold">Remove</button>
-                </div>
-                <input type="text" data-name-id="${person.id}" value="${person.name.replace(/"/g, '&quot;')}"
-                       placeholder="Enter Kannada or English name"
-                       class="w-full rounded-lg bg-[#141620] border border-[#252630] focus:border-[#A855F7] px-2.5 py-1.5 text-xs font-semibold text-[#F4F4F5] focus:outline-none" />
-              </div>
-            </div>
-            <div class="grid grid-cols-3 gap-2 pt-1 border-t border-[#252630]/70">
-              <div>
-                <div class="flex justify-between text-[10px] text-[#D9DCE5]/75 mb-0.5"><span>Zoom</span><span>${person.zoom.toFixed(1)}x</span></div>
-                <input type="range" data-zoom-id="${person.id}" min="0.8" max="2.4" step="0.05" value="${person.zoom}" />
-              </div>
-              <div>
-                <div class="flex justify-between text-[10px] text-[#D9DCE5]/75 mb-0.5"><span>Left/Right</span><span>${Math.round(person.panX * 100)}%</span></div>
-                <input type="range" data-panx-id="${person.id}" min="-0.6" max="0.6" step="0.02" value="${person.panX}" />
-              </div>
-              <div>
-                <div class="flex justify-between text-[10px] text-[#D9DCE5]/75 mb-0.5"><span>Up/Down</span><span>${Math.round(person.panY * 100)}%</span></div>
-                <input type="range" data-pany-id="${person.id}" min="-0.6" max="0.6" step="0.02" value="${person.panY}" />
-              </div>
-            </div>
-          `;
+          // Top row: avatar + index/remove header + safe text input
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center gap-2.5';
 
-          peopleList.appendChild(card);
-        });
+          const avatar = document.createElement('img');
+          avatar.src = person.img.src;
+          avatar.alt = '';
+          avatar.className = 'w-11 h-11 rounded-lg object-cover border border-[#252630] shrink-0';
 
-        peopleList.querySelectorAll('[data-name-id]').forEach((input) => {
-          input.addEventListener('input', (e) => {
-            const p = state.people.find((item) => item.id === e.target.dataset.nameId);
-            if (p) {
-              p.name = e.target.value;
-              scheduleRenderPosters();
-            }
-          });
-        });
+          const infoCol = document.createElement('div');
+          infoCol.className = 'flex-1 min-w-0';
 
-        peopleList.querySelectorAll('[data-zoom-id]').forEach((slider) => {
-          slider.addEventListener('input', (e) => {
-            const p = state.people.find((item) => item.id === e.target.dataset.zoomId);
-            if (p) {
-              p.zoom = parseFloat(e.target.value);
-              e.target.previousElementSibling.lastElementChild.textContent = `${p.zoom.toFixed(1)}x`;
-              scheduleRenderPosters();
-            }
-          });
-        });
+          const metaRow = document.createElement('div');
+          metaRow.className = 'flex items-center justify-between mb-1';
 
-        peopleList.querySelectorAll('[data-panx-id]').forEach((slider) => {
-          slider.addEventListener('input', (e) => {
-            const p = state.people.find((item) => item.id === e.target.dataset.panxId);
-            if (p) {
-              p.panX = parseFloat(e.target.value);
-              e.target.previousElementSibling.lastElementChild.textContent = `${Math.round(p.panX * 100)}%`;
-              scheduleRenderPosters();
-            }
-          });
-        });
+          const indexBadge = document.createElement('span');
+          indexBadge.className = 'text-[10px] font-bold uppercase tracking-wider text-[#A855F7]';
+          indexBadge.textContent = `#${index + 1}`;
 
-        peopleList.querySelectorAll('[data-pany-id]').forEach((slider) => {
-          slider.addEventListener('input', (e) => {
-            const p = state.people.find((item) => item.id === e.target.dataset.panyId);
-            if (p) {
-              p.panY = parseFloat(e.target.value);
-              e.target.previousElementSibling.lastElementChild.textContent = `${Math.round(p.panY * 100)}%`;
-              scheduleRenderPosters();
-            }
-          });
-        });
-
-        peopleList.querySelectorAll('[data-remove-id]').forEach((btn) => {
-          btn.addEventListener('click', (e) => {
-            const id = e.target.dataset.removeId;
-            state.people = state.people.filter((item) => item.id !== id);
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'text-[11px] text-rose-400 hover:text-rose-300 font-semibold';
+          removeBtn.textContent = 'Remove';
+          removeBtn.addEventListener('click', () => {
+            state.people = state.people.filter((item) => item.id !== person.id);
             renderPeopleList();
             scheduleRenderPosters();
           });
+
+          metaRow.appendChild(indexBadge);
+          metaRow.appendChild(removeBtn);
+
+          const nameInput = document.createElement('input');
+          nameInput.type = 'text';
+          nameInput.value = person.name;
+          nameInput.placeholder = 'Enter Kannada or English name';
+          nameInput.className = 'w-full rounded-lg bg-[#141620] border border-[#252630] focus:border-[#A855F7] px-2.5 py-1.5 text-xs font-semibold text-[#F4F4F5] focus:outline-none';
+          nameInput.addEventListener('input', (e) => {
+            person.name = e.target.value;
+            scheduleRenderPosters();
+          });
+
+          infoCol.appendChild(metaRow);
+          infoCol.appendChild(nameInput);
+          topRow.appendChild(avatar);
+          topRow.appendChild(infoCol);
+
+          // Bottom row: Zoom, Left/Right, Up/Down sliders
+          const controlsGrid = document.createElement('div');
+          controlsGrid.className = 'grid grid-cols-3 gap-2 pt-1 border-t border-[#252630]/70';
+
+          controlsGrid.appendChild(
+            createSafeSliderCell('Zoom', `${person.zoom.toFixed(1)}x`, 0.8, 2.4, 0.05, person.zoom, (val, valEl) => {
+              person.zoom = parseFloat(val);
+              valEl.textContent = `${person.zoom.toFixed(1)}x`;
+              scheduleRenderPosters();
+            })
+          );
+
+          controlsGrid.appendChild(
+            createSafeSliderCell('Left/Right', `${Math.round(person.panX * 100)}%`, -0.6, 0.6, 0.02, person.panX, (val, valEl) => {
+              person.panX = parseFloat(val);
+              valEl.textContent = `${Math.round(person.panX * 100)}%`;
+              scheduleRenderPosters();
+            })
+          );
+
+          controlsGrid.appendChild(
+            createSafeSliderCell('Up/Down', `${Math.round(person.panY * 100)}%`, -0.6, 0.6, 0.02, person.panY, (val, valEl) => {
+              person.panY = parseFloat(val);
+              valEl.textContent = `${Math.round(person.panY * 100)}%`;
+              scheduleRenderPosters();
+            })
+          );
+
+          card.appendChild(topRow);
+          card.appendChild(controlsGrid);
+          peopleList.appendChild(card);
         });
       }
 
@@ -1872,6 +1938,8 @@
         canvas.height = ch;
 
         const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
         ctx.clearRect(0, 0, cw, ch);
 
         const pb = state.calibration.photoBox;
@@ -2006,7 +2074,7 @@
       function renderAllPosterPreviews() {
         const ready = Boolean(state.templateImg && state.people.length > 0);
         headerPosterCount.textContent = ready ? String(state.people.length) : '0';
-        downloadAllZipBtn.disabled = !ready;
+        downloadAllBtn.disabled = !ready;
         if (step2GenerateLabel && step2GenerateHint) {
           step2GenerateLabel.textContent = state.people.length > 0
             ? `GENERATE ${state.people.length} POSTER${state.people.length > 1 ? 'S' : ''}`
@@ -2017,8 +2085,7 @@
               ? 'Step 2 required: Add at least one portrait photo above.'
               : `Ready to generate ${state.people.length} personalized poster${state.people.length > 1 ? 's' : ''}!`;
         }
-
-        postersGrid.innerHTML = '';
+        postersGrid.replaceChildren();
         if (!ready) {
           postersGrid.appendChild(emptyPostersState);
           emptyPostersState.classList.remove('hidden');
@@ -2031,18 +2098,23 @@
 
           const canvas = document.createElement('canvas');
           canvas.className = 'w-full h-auto block';
-          compositePosterToCanvas(canvas, person, 460);
+          compositePosterToCanvas(canvas, person, 720);
 
           const footer = document.createElement('div');
           footer.className = 'p-2.5 flex items-center justify-between gap-2 bg-[#11131B] border-t border-[#252630]';
-          footer.innerHTML = `
-            <span class="text-[11px] font-semibold text-[#F4F4F5] truncate">${idx + 1}. ${person.name || 'Untitled'}</span>
-            <button type="button" class="px-2.5 py-1 rounded-lg bg-[#252630] hover:bg-[#7C3AED] text-[10.5px] font-bold uppercase tracking-wider text-[#F4F4F5] shrink-0 transition">
-              Save
-            </button>
-          `;
 
-          footer.querySelector('button').addEventListener('click', () => downloadSinglePoster(person, idx));
+          const titleSpan = document.createElement('span');
+          titleSpan.className = 'text-[11px] font-semibold text-[#F4F4F5] truncate';
+          titleSpan.textContent = `${idx + 1}. ${person.name || 'Untitled'}`;
+
+          const saveBtn = document.createElement('button');
+          saveBtn.type = 'button';
+          saveBtn.className = 'px-2.5 py-1 rounded-lg bg-[#252630] hover:bg-[#7C3AED] text-[10.5px] font-bold uppercase tracking-wider text-[#F4F4F5] shrink-0 transition';
+          saveBtn.textContent = 'Save';
+          saveBtn.addEventListener('click', () => downloadSinglePoster(person, idx));
+
+          footer.appendChild(titleSpan);
+          footer.appendChild(saveBtn);
 
           card.appendChild(canvas);
           card.appendChild(footer);
@@ -2061,9 +2133,11 @@
       function renderFullResolutionBlob(person, format) {
         return new Promise((resolve) => {
           const off = document.createElement('canvas');
-          compositePosterToCanvas(off, person, state.templateImg.naturalWidth);
+          // Guarantee at least 1600px width (or full native template width if larger) for crisp Ultra-HD output
+          const exportWidth = Math.max(state.templateImg.naturalWidth, 1600);
+          compositePosterToCanvas(off, person, exportWidth);
           const mime = format === 'png' ? 'image/png' : 'image/jpeg';
-          const quality = format === 'png' ? 1.0 : 0.93;
+          const quality = format === 'png' ? 1.0 : 0.98;
           off.toBlob((blob) => resolve(blob), mime, quality);
         });
       }
@@ -2075,60 +2149,64 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${index + 1}_${sanitizeDownloadName(person.name, 'Poster')}.${fmt}`;
+        const prefix = String(index + 1).padStart(2, '0');
+        a.download = `${prefix}_${sanitizeDownloadName(person.name, 'Poster')}.${fmt}`;
         document.body.appendChild(a);
         a.click();
         a.remove();
-        URL.revokeObjectURL(url);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
         showToast(`Saved ${person.name || 'Poster'} (${fmt.toUpperCase()})`);
       }
 
-      downloadAllZipBtn.addEventListener('click', async () => {
+      downloadAllBtn.addEventListener('click', async () => {
         if (!state.templateImg || !state.people.length) return;
-        if (typeof JSZip === 'undefined') {
-          showToast('JSZip library is still loading. Please try again.');
-          return;
-        }
 
         const fmt = exportFormatSelect.value;
-        const zip = new JSZip();
-        downloadAllZipBtn.disabled = true;
-        downloadAllZipBtn.textContent = 'Packaging ZIP...';
+        const total = state.people.length;
+        downloadAllBtn.disabled = true;
         zipProgressBarWrap.classList.remove('hidden');
         zipProgressBar.style.width = '5%';
+        generationStatusBar.classList.remove('hidden');
 
         try {
-          for (let i = 0; i < state.people.length; i++) {
+          for (let i = 0; i < total; i++) {
             const person = state.people[i];
-            const blob = await renderFullResolutionBlob(person, fmt);
-            const filename = `${String(i + 1).padStart(2, '0')}_${sanitizeDownloadName(person.name, 'Member')}.${fmt}`;
-            zip.file(filename, blob);
-            const pct = Math.round(((i + 1) / state.people.length) * 85);
+            const cleanName = sanitizeDownloadName(person.name, `Member_${i + 1}`);
+            const filename = `${String(i + 1).padStart(2, '0')}_${cleanName}.${fmt}`;
+
+            downloadAllBtn.textContent = `Downloading ${i + 1}/${total}...`;
+            generationStatusText.textContent = `Downloading ${filename}...`;
+            const pct = Math.round(((i + 1) / total) * 100);
+            generationStatusPct.textContent = `${pct}%`;
             zipProgressBar.style.width = `${pct}%`;
+
+            const blob = await renderFullResolutionBlob(person, fmt);
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 2500);
+
+            // Brief pause between downloads so Chrome/Safari/Edge don't drop files
+            if (i < total - 1) {
+              await new Promise((r) => setTimeout(r, 320));
+            }
           }
 
-          const zipBlob = await zip.generateAsync({ type: 'blob' }, (meta) => {
-            zipProgressBar.style.width = `${85 + Math.round(meta.percent * 0.15)}%`;
-          });
-
-          const url = URL.createObjectURL(zipBlob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `AURVEX_${state.people.length}_Posters.zip`;
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          URL.revokeObjectURL(url);
-          showToast(`Downloaded AURVEX_${state.people.length}_Posters.zip!`);
+          showToast(`Downloaded all ${total} posters as ${fmt.toUpperCase()}!`);
         } catch (err) {
-          showToast('ZIP export encountered an error. Try JPG format for large batches.');
+          showToast('Download interrupted. If prompted, click "Allow" for multiple files.');
         } finally {
-          downloadAllZipBtn.disabled = false;
-          downloadAllZipBtn.textContent = 'Download All (ZIP)';
+          downloadAllBtn.disabled = false;
+          downloadAllBtn.textContent = 'Download All';
           setTimeout(() => {
             zipProgressBarWrap.classList.add('hidden');
             zipProgressBar.style.width = '0%';
-          }, 700);
+            generationStatusBar.classList.add('hidden');
+          }, 1200);
         }
       });
 
